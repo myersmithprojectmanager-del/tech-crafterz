@@ -55,7 +55,7 @@ Pages are static. These routes run as Vercel functions through `@astrojs/vercel`
 
 `PUBLIC_*` variables are read at build time, so redeploy after changing them. Vercel Web Analytics is turned on in the Vercel dashboard (Analytics tab).
 
-Authorize.net webhook: Account > Webhooks > Add endpoint `https://<site>/api/authnet-webhook`, event `net.authorize.payment.authcapture.created`.
+Authorize.net webhook: Account > Webhooks > Add endpoint `https://<site>/api/authnet-webhook`, event `net.authorize.payment.authcapture.created`. While testing on Vercel that's `https://techcrafterz.vercel.app/api/authnet-webhook` (the tech-crafterz-revamp project, which holds the env vars); switch it to the real domain at launch.
 
 Live chat: the chat button is a placeholder. Set `chatUrl` in `src/data/site.ts`, or have the chat vendor's script listen for the `tc:open-chat` window event (call `preventDefault()` to take over).
 
