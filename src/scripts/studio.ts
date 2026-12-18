@@ -1,6 +1,6 @@
 // Design studio: live preview, controls, downloads and print pricing.
 import { products, papers, palettes, fonts, rush, type ProductId } from '../data/studio';
-import { render, fit, type Design } from './studio-render';
+import { render, fit, qrTarget, type Design } from './studio-render';
 
 const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T>(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => [...c.querySelectorAll<T>(s)];
@@ -18,7 +18,7 @@ if (root) {
     headline: 'Make your brand impossible to forget',
     message: 'We help growing businesses look as good as the work they do. From your first logo to your hundredth order, our team keeps your brand sharp, consistent and ready to win new customers.',
     points: 'Strategy built around your goals\nDesign that stands out\nFriendly support whenever you need it',
-    palette: 'plum', p: palettes[0].p, a: palettes[0].a, font: 'modern', logo: '', logoAR: 1,
+    palette: 'plum', p: palettes[0].p, a: palettes[0].a, font: 'modern', logo: '', logoAR: 1, qr: false, qrLink: '',
   };
   type Order = { qty: Partial<Record<ProductId, number>>; paper: string; rush: boolean };
   let S: Design = { ...defaults };
@@ -78,6 +78,7 @@ if (root) {
     $$('[data-for-words]').forEach((el) => { el.hidden = !(id === 'brochure' || id === 'flyer'); });
     if ((id !== 'brochure' && id !== 'flyer') && $('#tab-words')?.getAttribute('aria-selected') === 'true') selectTab('brand');
     buildPrint();
+    syncQr();
     draw();
     if (animate && !rm.matches) stage.animate([{ opacity: 0, transform: 'translateY(16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: ease });
     save();
@@ -102,13 +103,30 @@ if (root) {
   $$('[data-tab]').forEach((t) => t.addEventListener('click', () => selectTab(t.dataset.tab!)));
 
   /* text fields */
-  const textKeys = ['company', 'tagline', 'name', 'title', 'phone', 'email', 'web', 'address', 'headline', 'message', 'points'] as const;
+  const textKeys = ['company', 'tagline', 'name', 'title', 'phone', 'email', 'web', 'address', 'headline', 'message', 'points', 'qrLink'] as const;
   textKeys.forEach((k) => {
     const el = $<HTMLInputElement>(`[name="d-${k}"]`);
     if (!el) return;
     el.value = S[k];
     el.addEventListener('input', () => { S[k] = el.value; draw(); save(); });
   });
+
+  /* QR code */
+  const qrIn = $<HTMLInputElement>('#stQr');
+  const qrBox = $('#stQrBox');
+  const qrWhere: Record<string, string> = { card: 'On the back of the card', letterhead: 'Bottom right of the page', brochure: 'On the back panel', flyer: 'Beside your message', envelope: 'Bottom left corner' };
+  const syncQr = () => {
+    qrIn.checked = S.qr; qrBox.hidden = !S.qr;
+    $('#stQrWhere').textContent = qrWhere[S.product] || '';
+    const tgt = qrTarget(S);
+    $('#stQrTo').textContent = tgt ? `Scans to ${tgt.replace(/^https?:\/\//, '')}` : 'Add a website or link so the code has somewhere to go.';
+  };
+  qrIn.addEventListener('change', () => {
+    S.qr = qrIn.checked; syncQr();
+    if (S.qr && S.product === 'card' && S.side === 0) $<HTMLButtonElement>('[data-side="1"]', sideBar)?.click();
+    draw(); save();
+  });
+  $$<HTMLInputElement>('[name="d-qrLink"],[name="d-web"]').forEach((i) => i.addEventListener('input', syncQr));
 
   /* palettes */
   const pIn = $<HTMLInputElement>('#stP');
@@ -189,7 +207,7 @@ if (root) {
     const keep = S.product;
     S = { ...defaults, product: keep };
     textKeys.forEach((k) => { const el = $<HTMLInputElement>(`[name="d-${k}"]`); if (el) el.value = S[k]; });
-    syncColors(); showLogo();
+    syncColors(); showLogo(); syncQr();
     $$('[data-font]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.font === S.font)));
     setProduct(keep, false);
   });

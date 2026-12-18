@@ -36,6 +36,9 @@ export const templates = [
   { id: 'classic', name: 'Classic' },
   { id: 'bold', name: 'Bold' },
   { id: 'minimal', name: 'Minimal' },
+  { id: 'split', name: 'Split' },
+  { id: 'wave', name: 'Wave' },
+  { id: 'framed', name: 'Framed' },
 ];
 
 export const palettes = [

@@ -13,6 +13,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "jspdf": "^4.2.1",
+    "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6"
   }
 }

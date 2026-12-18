@@ -84,6 +84,13 @@ const schema = [{
                 ))}
               </div>
             </div>
+            <div class="st-group st-qr">
+              <label class="st-switch"><input type="checkbox" id="stQr" /><span class="st-tog" aria-hidden="true"></span><span><b>Add a QR code</b><small id="stQrWhere"></small></span></label>
+              <div id="stQrBox" hidden>
+                <label class="st-field"><span>QR code links to</span><input name="d-qrLink" type="text" inputmode="url" placeholder="Your website, a link, email or phone" maxlength="300" /></label>
+                <p class="st-hint" id="stQrTo"></p>
+              </div>
+            </div>
           </div>
 
           <div class="st-panel" data-panel="details" id="panel-details" role="tabpanel" aria-labelledby="tab-details" hidden>
