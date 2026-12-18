@@ -36,17 +36,17 @@ Pages are static. These routes run as Vercel functions through `@astrojs/vercel`
 
 | Variable | Required | What it is |
 | --- | --- | --- |
-| `SMTP_HOST` | yes | Outgoing mail server, e.g. `smtp.office365.com`, `smtp.gmail.com` |
-| `SMTP_PORT` | no | `465` (default, SSL) or `587` (STARTTLS) |
-| `SMTP_USER` / `SMTP_PASS` | yes | Mailbox login. Use an app password if the provider has 2FA |
-| `MAIL_FROM` | no | Sender, e.g. `Tech Crafterz <info@techcrafterz.com>`. Defaults to `SMTP_USER` |
-| `MAIL_TO` | no | Where leads, orders and payments go (comma separated). Defaults to `SMTP_USER` |
-| `IMAP_HOST` | no | Set to save a copy of every sent email in the mailbox's Sent folder |
-| `IMAP_PORT` / `IMAP_SENT_FOLDER` | no | Default `993` and `Sent` (Gmail uses `[Gmail]/Sent Mail`) |
+| `SMTP_PASS` | yes | Password for info@techcrafterz.com (Titan). Never commit it |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` | no | Default to Titan: `smtp.titan.email`, `465` (SSL), `info@techcrafterz.com` |
+| `MAIL_FROM` | no | Sender. Defaults to `Tech Crafterz <info@techcrafterz.com>` |
+| `MAIL_TO` | no | Where leads, orders and payments go (comma separated). Defaults to info@techcrafterz.com |
+| `IMAP_HOST` | no | Defaults to `imap.titan.email` (port 993) to keep a copy of every sent email in Sent. Set `off` to disable |
+| `IMAP_PORT` / `IMAP_SENT_FOLDER` | no | Default `993` and `Sent` |
 | `AUTHNET_API_LOGIN_ID` / `AUTHNET_TRANSACTION_KEY` | yes | From Authorize.net > Account > API Credentials & Keys |
 | `AUTHNET_SIGNATURE_KEY` | yes | Same page, for verifying webhooks |
 | `AUTHNET_ENV` | no | `sandbox` (default) or `production` |
-| `BLOB_READ_WRITE_TOKEN` | auto | Added when you connect a Blob store under Vercel > Storage |
+| `BLOB_READ_WRITE_TOKEN` | Vercel only | Added when you connect a Blob store under Vercel > Storage |
+| `DATA_DIR` | self-hosted | Folder for saved leads/orders when not using Blob. Default `./data` |
 | `ADMIN_PASSWORD` | yes | Password for `/admin` (any username) |
 | `PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | recommended | Cloudflare Turnstile spam check. Forms work without it |
 | `PUBLIC_GA_ID` | no | Google Analytics 4 ID (`G-...`). Loads only after cookie consent |
@@ -58,6 +58,23 @@ Pages are static. These routes run as Vercel functions through `@astrojs/vercel`
 Authorize.net webhook: Account > Webhooks > Add endpoint `https://<site>/api/authnet-webhook`, event `net.authorize.payment.authcapture.created`.
 
 Live chat: the chat button is a placeholder. Set `chatUrl` in `src/data/site.ts`, or have the chat vendor's script listen for the `tc:open-chat` window event (call `preventDefault()` to take over).
+
+## Self-hosting (moving off Vercel)
+
+The same code runs on any server with **Node.js 22+**. Plain static or PHP-only shared hosting is not enough, because email, payments, the webhook and /admin need a running Node process. A VPS (DigitalOcean, Linode, Hetzner, AWS Lightsail) or a cPanel host with "Setup Node.js App" works.
+
+```sh
+npm ci
+npm run build                 # without VERCEL set, this builds a standalone Node server
+HOST=127.0.0.1 PORT=4321 node dist/server/entry.mjs
+```
+
+- Keep it running with pm2 or systemd, and put nginx or Apache in front for HTTPS (proxy all traffic to the port).
+- Set the same environment variables as above (in the systemd unit, pm2 ecosystem file or a `.env` file next to the app).
+- Leads and orders are saved as JSON files in `DATA_DIR` (default `./data`). Back that folder up.
+- Old `.php` URLs still 301 to the new pages; that's handled by the Node server.
+- Vercel Analytics turns itself off off-Vercel. Use `PUBLIC_GA_ID` for Google Analytics instead.
+- Update the Authorize.net webhook URL to the new domain.
 
 ## Still needed
 

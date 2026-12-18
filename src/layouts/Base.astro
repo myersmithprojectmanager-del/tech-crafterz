@@ -75,7 +75,7 @@ const org = {
     {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
     <slot name="head" />
   </head>
-  <body data-ga={gaId || undefined}>
+  <body data-ga={gaId || undefined} data-va={process.env.VERCEL ? '1' : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     <div class="progress" id="progress" aria-hidden="true"></div>
     <div class="cursor" id="cursor" aria-hidden="true"></div>

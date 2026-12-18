@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import node from '@astrojs/node';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -28,8 +29,10 @@ export default defineConfig({
     '/terms-conditions.php': { status: 301, destination: '/terms-and-conditions' },
     '/privacy-policy.php': { status: 301, destination: '/privacy-policy' },
   },
-  // Pages stay static. Only the routes in src/pages/api run as Vercel functions.
-  adapter: vercel(),
+  // Pages stay static; only /api/* and /admin run on the server.
+  // On Vercel (VERCEL=1 at build) they become Vercel functions. Anywhere else the build is a
+  // portable Node server: run it with `node dist/server/entry.mjs` (see README "Self-hosting").
+  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),
   integrations: [sitemap({ filter: (page) => !/\/(api|payment|admin|checkout)(\/|$)/.test(new URL(page).pathname) })],
   vite: { plugins: [tailwindcss()] },
 });

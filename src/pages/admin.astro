@@ -60,7 +60,7 @@ const when = (s: string) => new Date(s).toLocaleString('en-US', { timeZone: 'Ame
 <body>
   <header><b>Tech Crafterz · Leads and orders</b><span><a href="?export=orders">Download orders CSV</a> · <a href="?export=leads">Download leads CSV</a></span></header>
   <main>
-    {!storeReady() && <p class="note">Storage isn’t connected yet. In Vercel, open Storage, create a Blob store and connect it to this project. New leads and orders will show here after that.</p>}
+    {!storeReady() && <p class="note">Storage isn’t connected yet. On Vercel, open Storage, create a Blob store and connect it to this project. On your own server, records are saved to the DATA_DIR folder automatically.</p>}
     {error && <p class="note">Couldn’t load saved records: {error}</p>}
     <section>
       <h2>Orders ({orders.length})</h2>

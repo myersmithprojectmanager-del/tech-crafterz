@@ -5,35 +5,39 @@ import { env } from './env';
 export type Attachment = { filename: string; content: Buffer | string; contentType?: string };
 export type Mail = { to?: string; subject: string; html: string; text: string; replyTo?: string; attachments?: Attachment[] };
 
-export const mailReady = () => Boolean(env('SMTP_HOST') && env('SMTP_USER') && env('SMTP_PASS'));
+// Defaults are the Tech Crafterz Titan mailbox. Only SMTP_PASS has to be set (never commit it).
+const host = () => env('SMTP_HOST', 'smtp.titan.email');
+const user = () => env('SMTP_USER', 'info@techcrafterz.com');
+export const mailReady = () => Boolean(host() && user() && env('SMTP_PASS'));
 
-const from = () => env('MAIL_FROM') || `Tech Crafterz <${env('SMTP_USER')}>`;
+const from = () => env('MAIL_FROM') || `Tech Crafterz <${user()}>`;
 /** Where new leads, orders and payment notices go. Comma separated. */
-export const inbox = () => env('MAIL_TO') || env('SMTP_USER');
+export const inbox = () => env('MAIL_TO') || user();
 
 let transport: nodemailer.Transporter | null = null;
 const smtp = () => {
   if (!transport) {
     const port = Number(env('SMTP_PORT', '465'));
     transport = nodemailer.createTransport({
-      host: env('SMTP_HOST'),
+      host: host(),
       port,
       secure: env('SMTP_SECURE') ? env('SMTP_SECURE') === 'true' : port === 465,
-      auth: { user: env('SMTP_USER'), pass: env('SMTP_PASS') },
+      auth: { user: user(), pass: env('SMTP_PASS') },
     });
   }
   return transport;
 };
 
 /** Optional: keep a copy of each email we send in the mailbox's Sent folder over IMAP. */
+const imapHost = () => env('IMAP_HOST', 'imap.titan.email');
 async function saveToSent(raw: Buffer) {
-  const host = env('IMAP_HOST');
-  if (!host) return;
+  const host = imapHost();
+  if (!host || env('IMAP_HOST') === 'off') return;
   const client = new ImapFlow({
     host,
     port: Number(env('IMAP_PORT', '993')),
     secure: env('IMAP_SECURE', 'true') === 'true',
-    auth: { user: env('IMAP_USER') || env('SMTP_USER'), pass: env('IMAP_PASS') || env('SMTP_PASS') },
+    auth: { user: env('IMAP_USER') || user(), pass: env('IMAP_PASS') || env('SMTP_PASS') },
     logger: false,
   });
   try {
@@ -50,7 +54,7 @@ export async function send(m: Mail) {
   if (!mailReady()) throw new Error('SMTP is not configured');
   const msg = { from: from(), to: m.to || inbox(), subject: m.subject, html: m.html, text: m.text, replyTo: m.replyTo, attachments: m.attachments };
   const info = await smtp().sendMail(msg);
-  if (env('IMAP_HOST')) {
+  if (imapHost() && env('IMAP_HOST') !== 'off') {
     const raw = await new Promise<Buffer>((res, rej) => {
       // Build the same message again as raw MIME for the Sent folder copy.
       const t = nodemailer.createTransport({ streamTransport: true, buffer: true });

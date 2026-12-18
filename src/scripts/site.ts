@@ -364,7 +364,8 @@ if (pkgName) {
 }
 
 /* analytics + cookie consent. Vercel Analytics is cookie-free; Google Analytics waits for consent. */
-inject();
+// Vercel Web Analytics only exists on Vercel hosting.
+if (document.body.dataset.va) inject();
 {
   const box = $('#consent');
   const ga = document.body.dataset.ga;
