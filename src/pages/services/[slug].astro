@@ -15,7 +15,7 @@ import ContactBlock from '../../components/ContactBlock.astro';
 import { icons } from '../../data/icons';
 import { services, reviews, featuredReviews, site, money, type Service } from '../../data/site';
 import packages from '../../data/packages.json';
-import pf from '../../data/portfolio.json';
+import { byCat } from '../../data/work';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -27,11 +27,7 @@ const mainCat = pkgCats[0];
 const shown = mainCat ? mainCat.items.slice(0, 3) : [];
 const fromPrice = mainCat ? Math.min(...mainCat.items.map((i) => i.price)) : 0;
 
-type Item = { cat: string; src: string; poster?: string };
-const work: Item[] = s.portfolio.flatMap((c) =>
-  ((pf as Record<string, { src: string; poster?: string }[]>)[c] || []).slice(0, 6 / s.portfolio.length).map((x) => ({ cat: c, ...x })),
-);
-const catLabel: Record<string, string> = { web: 'Website', ecommerce: 'E-commerce', logo: 'Logo', branding: 'Branding', mobile: 'Mobile app', video: 'Animation' };
+const work = s.portfolio.flatMap((c) => byCat(c)).sort((a, b) => Number(a.concept) - Number(b.concept)).slice(0, 6);
 
 const tagMatch: Record<string, string> = { 'website-design': 'Website', 'logo-design': 'Logo', 'e-commerce': 'E-commerce', hosting: 'Hosting' };
 const rel = reviews.filter((r) => r.tag === tagMatch[s.slug]);
@@ -89,9 +85,9 @@ const schema = [{
   {work.length > 0 && (
     <section class="portfolio">
       <div class="wrap">
-        <div class="sec-head"><div><h2 class="words">Recent work</h2><p class="lede" style="margin-top:16px">Over 1000 clients worldwide. Click any project to view it full size.</p></div><a class="btn btn-ghost" href="/portfolio">See the full portfolio</a></div>
+        <div class="sec-head"><div><h2 class="words">Recent work</h2><p class="lede" style="margin-top:16px">Client projects and concept work. Click any project to view it full size.</p></div><a class="btn btn-ghost" href="/portfolio">See the full portfolio</a></div>
         <div class="pf-grid">
-          {work.map((w, i) => <WorkItem cat={w.cat} src={w.src} poster={w.poster} alt={`${catLabel[w.cat]} project by Tech Crafterz`} tags={[catLabel[w.cat]]} i={i} />)}
+          {work.map((w, i) => <WorkItem w={w} i={i} />)}
         </div>
       </div>
     </section>

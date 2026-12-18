@@ -5,13 +5,13 @@ import WorkItem from '../components/WorkItem.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import { portfolioCats } from '../data/site';
-import pf from '../data/portfolio.json';
-const data = pf as Record<string, { src: string; poster?: string }[]>;
-const label = Object.fromEntries(portfolioCats.map((c) => [c.key, c.label]));
-// interleave categories so "All" shows a varied mix
-const max = Math.max(...portfolioCats.map((c) => data[c.key].length));
-const items: { cat: string; src: string; poster?: string }[] = [];
-for (let i = 0; i < max; i++) for (const c of portfolioCats) if (data[c.key][i]) items.push({ cat: c.key, ...data[c.key][i] });
+import { work, byCat, type Work } from '../data/work';
+// Real client work first, then concepts in a hand-picked order so brands and categories alternate.
+const order = ['forestry', 'counseling', 'magiblooms', 'gxer', 'northline-web', 'kova-logo', 'pulse-app', 'atlas-shop', 'harbor-brand', 'lumen-anim',
+  'ironclad-web', 'fern-logo', 'velour-shop', 'kova-app', 'summit-brand', 'lumen-web', 'pulse-logo', 'atlas-anim', 'kova-brand', 'northline-app',
+  'harbor-web', 'summit-logo', 'kova-shop', 'lumen-brand', 'ironclad-logo', 'kova-anim', 'lumen-app', 'fern-brand', 'northline-logo', 'pulse-brand',
+  'harbor-logo', 'lumen-logo'];
+const items: Work[] = [...order.map((id) => work.find((w) => w.id === id)!).filter(Boolean), ...work.filter((w) => !order.includes(w.id))];
 const total = items.length;
 ---
 <Base title="Portfolio: Websites, Logos, Apps, E-commerce and Animation" description={`Browse ${total} projects by Tech Crafterz: custom websites, e-commerce stores, logos, branding, mobile apps and animated videos for startups and established businesses.`}>
@@ -22,10 +22,11 @@ const total = items.length;
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter projects" data-filter="pf" style="margin-bottom:40px">
         <button type="button" aria-pressed="true" data-f="all">All</button>
-        {portfolioCats.map((c) => <button type="button" aria-pressed="false" data-f={c.key}>{c.label} <span class="ph-count">{data[c.key].length}</span></button>)}
+        {portfolioCats.map((c) => <button type="button" aria-pressed="false" data-f={c.key}>{c.label} <span class="ph-count">{byCat(c.key).length}</span></button>)}
       </div>
+      <p class="pf-note rv">Client projects are live sites we built. Projects marked <b>Concept</b> are self-initiated designs for fictional brands that show our range across every service.</p>
       <div class="pf-grid" id="pf">
-        {items.map((w, i) => <WorkItem cat={w.cat} src={w.src} poster={w.poster} alt={`${label[w.cat]} project by Tech Crafterz`} tags={[label[w.cat]]} i={i} />)}
+        {items.map((w, i) => <WorkItem w={w} i={i} />)}
       </div>
     </div>
   </section>

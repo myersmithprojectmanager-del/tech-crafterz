@@ -1,37 +1,29 @@
 ---
-interface Props {
-  cat: string;
-  src: string;
-  alt: string;
-  size?: '' | 'w7' | 'w5';
-  url?: string;
-  tags?: string[];
-  title?: string;
-  poster?: string;
-  i?: number;
-}
-const { cat, src, alt, size = '', url, tags = [], title, poster, i = 0 } = Astro.props;
-const isPage = cat === 'web' || cat === 'ecommerce';
-const isVideo = cat === 'video';
+import type { Work } from '../data/work';
+import { catLabel } from '../data/work';
+interface Props { w: Work; size?: '' | 'w7' | 'w5'; i?: number }
+const { w, size = '', i = 0 } = Astro.props;
+const isPage = w.cat === 'web' || w.cat === 'ecommerce';
+const isVideo = w.cat === 'video';
+const alt = `${w.title}: ${w.blurb.toLowerCase()}${w.concept ? ' (concept)' : ''}`;
 ---
-<a class={`work ${size} rv`} data-cat={cat} href={src} data-full={src} data-type={isVideo ? 'video' : 'image'} data-alt={alt} data-tall={isPage ? '1' : undefined} style={`transition-delay:${(i % 3) * 80}ms`}>
+<a class={`work ${size} rv`} data-cat={w.cat} href={w.src} data-full={w.src} data-type={isVideo ? 'video' : 'image'} data-alt={alt} data-tall={isPage ? '1' : undefined} style={`transition-delay:${(i % 3) * 80}ms`}>
   <div class="frame">
-    {isPage && <div class="bar"><i></i><i></i><i></i><em>{url ?? 'tech-crafterz project'}</em></div>}
+    {isPage && <div class="bar"><i></i><i></i><i></i><em>{w.title}</em></div>}
     <div class={`screen ${isPage ? '' : 'flat'}`}>
-      {isPage && <img class="page shot" src={src} alt={alt} loading="lazy" decoding="async" />}
-      {!isPage && !isVideo && <img class="cover" src={src} alt={alt} loading="lazy" decoding="async" />}
+      {isPage && <img class="page shot" src={w.src} alt={alt} width={w.w} height={w.h} loading="lazy" decoding="async" />}
+      {!isPage && !isVideo && <img class="cover" src={w.src} alt={alt} width={w.w} height={w.h} loading="lazy" decoding="async" />}
       {isVideo && (
         <div class="vidwrap">
-          <video data-hover muted loop playsinline preload="none" poster={poster} src={src}></video>
+          <video data-hover muted loop playsinline preload="none" poster={w.poster} src={w.src} aria-label={alt}></video>
           <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
         </div>
       )}
     </div>
   </div>
-  {(title || tags.length > 0) && (
-    <div class="meta">
-      {title && <h3>{title}</h3>}
-      <div class="tags">{tags.map((t) => <small>{t}</small>)}</div>
-    </div>
-  )}
+  <div class="meta">
+    <h3>{w.title}</h3>
+    <p class="w-blurb">{w.blurb}</p>
+    <div class="tags"><small>{catLabel[w.cat]}</small>{w.concept ? <small class="concept" title="A self-initiated design for a fictional brand">Concept</small> : <small class="client">Client project</small>}</div>
+  </div>
 </a>

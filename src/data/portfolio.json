@@ -1,268 +1,325 @@
-{
- "web": [
-  {
-   "src": "/portfolio/web/1.webp",
-   "w": 900,
-   "h": 3168
-  },
-  {
-   "src": "/portfolio/web/2.webp",
-   "w": 900,
-   "h": 3359
-  },
-  {
-   "src": "/portfolio/web/3.webp",
-   "w": 900,
-   "h": 3600
-  },
-  {
-   "src": "/portfolio/web/4.webp",
-   "w": 900,
-   "h": 2932
-  },
-  {
-   "src": "/portfolio/web/5.webp",
-   "w": 900,
-   "h": 2295
-  },
-  {
-   "src": "/portfolio/web/6.webp",
-   "w": 900,
-   "h": 2819
-  },
-  {
-   "src": "/portfolio/web/7.webp",
-   "w": 900,
-   "h": 3360
-  },
-  {
-   "src": "/portfolio/web/8.webp",
-   "w": 900,
-   "h": 2849
-  },
-  {
-   "src": "/portfolio/web/9.webp",
-   "w": 900,
-   "h": 2769
-  },
-  {
-   "src": "/portfolio/web/10.webp",
-   "w": 900,
-   "h": 2662
-  },
-  {
-   "src": "/portfolio/web/11.webp",
-   "w": 900,
-   "h": 3600
-  },
-  {
-   "src": "/portfolio/web/12.webp",
-   "w": 900,
-   "h": 3600
-  }
- ],
- "ecommerce": [
-  {
-   "src": "/portfolio/ecommerce/1.webp",
-   "w": 900,
-   "h": 3600
-  },
-  {
-   "src": "/portfolio/ecommerce/2.webp",
-   "w": 900,
-   "h": 3290
-  },
-  {
-   "src": "/portfolio/ecommerce/3.webp",
-   "w": 900,
-   "h": 3600
-  },
-  {
-   "src": "/portfolio/ecommerce/4.webp",
-   "w": 900,
-   "h": 3600
-  },
-  {
-   "src": "/portfolio/ecommerce/5.webp",
-   "w": 900,
-   "h": 2247
-  },
-  {
-   "src": "/portfolio/ecommerce/6.webp",
-   "w": 900,
-   "h": 3361
-  },
-  {
-   "src": "/portfolio/ecommerce/7.webp",
-   "w": 900,
-   "h": 3567
-  },
-  {
-   "src": "/portfolio/ecommerce/8.webp",
-   "w": 640,
-   "h": 2475
-  },
-  {
-   "src": "/portfolio/ecommerce/9.webp",
-   "w": 900,
-   "h": 3600
-  },
-  {
-   "src": "/portfolio/ecommerce/10.webp",
-   "w": 900,
-   "h": 3434
-  },
-  {
-   "src": "/portfolio/ecommerce/11.webp",
-   "w": 900,
-   "h": 3394
-  },
-  {
-   "src": "/portfolio/ecommerce/12.webp",
-   "w": 900,
-   "h": 3205
-  }
- ],
- "logo": [
-  {
-   "src": "/portfolio/logo/1.webp",
-   "w": 1200,
-   "h": 724
-  },
-  {
-   "src": "/portfolio/logo/2.webp",
-   "w": 1200,
-   "h": 798
-  },
-  {
-   "src": "/portfolio/logo/3.webp",
-   "w": 1200,
-   "h": 804
-  },
-  {
-   "src": "/portfolio/logo/4.webp",
-   "w": 1200,
-   "h": 807
-  },
-  {
-   "src": "/portfolio/logo/5.webp",
-   "w": 1200,
-   "h": 681
-  },
-  {
-   "src": "/portfolio/logo/6.webp",
-   "w": 766,
-   "h": 598
-  },
-  {
-   "src": "/portfolio/logo/7.webp",
-   "w": 1200,
-   "h": 743
-  },
-  {
-   "src": "/portfolio/logo/8.webp",
-   "w": 1200,
-   "h": 681
-  }
- ],
- "branding": [
-  {
-   "src": "/portfolio/branding/1.webp",
-   "w": 1080,
-   "h": 1080
-  },
-  {
-   "src": "/portfolio/branding/2.webp",
-   "w": 1200,
-   "h": 1200
-  },
-  {
-   "src": "/portfolio/branding/3.webp",
-   "w": 1200,
-   "h": 776
-  },
-  {
-   "src": "/portfolio/branding/4.webp",
-   "w": 1200,
-   "h": 775
-  },
-  {
-   "src": "/portfolio/branding/5.webp",
-   "w": 1200,
-   "h": 884
-  },
-  {
-   "src": "/portfolio/branding/6.webp",
-   "w": 1200,
-   "h": 900
-  },
-  {
-   "src": "/portfolio/branding/7.webp",
-   "w": 1200,
-   "h": 880
-  },
-  {
-   "src": "/portfolio/branding/8.webp",
-   "w": 1200,
-   "h": 800
-  }
- ],
- "mobile": [
-  {
-   "src": "/portfolio/mobile/1.webp",
-   "w": 1200,
-   "h": 900
-  },
-  {
-   "src": "/portfolio/mobile/2.webp",
-   "w": 1000,
-   "h": 750
-  },
-  {
-   "src": "/portfolio/mobile/3.webp",
-   "w": 1000,
-   "h": 750
-  },
-  {
-   "src": "/portfolio/mobile/4.webp",
-   "w": 1000,
-   "h": 750
-  },
-  {
-   "src": "/portfolio/mobile/5.webp",
-   "w": 1000,
-   "h": 750
-  },
-  {
-   "src": "/portfolio/mobile/6.webp",
-   "w": 1000,
-   "h": 750
-  }
- ],
- "video": [
-  {
-   "src": "/portfolio/video/1.mp4",
-   "poster": "/portfolio/video/1.webp"
-  },
-  {
-   "src": "/portfolio/video/2.mp4",
-   "poster": "/portfolio/video/2.webp"
-  },
-  {
-   "src": "/portfolio/video/3.mp4",
-   "poster": "/portfolio/video/3.webp"
-  },
-  {
-   "src": "/portfolio/video/4.mp4",
-   "poster": "/portfolio/video/4.webp"
-  },
-  {
-   "src": "/portfolio/video/5.mp4",
-   "poster": "/portfolio/video/5.webp"
-  },
-  {
-   "src": "/portfolio/video/6.mp4",
-   "poster": "/portfolio/video/6.webp"
-  }
- ]
-}
+[
+ {
+  "id": "forestry",
+  "cat": "web",
+  "title": "Michael Gray Forestry",
+  "blurb": "Timber inventory and forestry consulting",
+  "concept": false,
+  "src": "/work/real-forestry.webp",
+  "w": 900,
+  "h": 2976
+ },
+ {
+  "id": "counseling",
+  "cat": "web",
+  "title": "Kim A Smith Counseling",
+  "blurb": "Therapy practice and LPC supervision",
+  "concept": false,
+  "src": "/work/real-counseling.webp",
+  "w": 900,
+  "h": 3600
+ },
+ {
+  "id": "magiblooms",
+  "cat": "ecommerce",
+  "title": "MagiBlooms",
+  "blurb": "Interchangeable floral arrangements store",
+  "concept": false,
+  "src": "/work/real-magiblooms.webp",
+  "w": 900,
+  "h": 3374
+ },
+ {
+  "id": "gxer",
+  "cat": "web",
+  "title": "Generation Xer",
+  "blurb": "Independent commentary publication",
+  "concept": false,
+  "src": "/work/real-gxer.webp",
+  "w": 900,
+  "h": 1718
+ },
+ {
+  "id": "northline-web",
+  "cat": "web",
+  "title": "Northline Dental",
+  "blurb": "Family dental clinic website",
+  "concept": true,
+  "src": "/work/web-dental.webp",
+  "w": 900,
+  "h": 2193
+ },
+ {
+  "id": "lumen-web",
+  "cat": "web",
+  "title": "Lumen Analytics",
+  "blurb": "SaaS product website",
+  "concept": true,
+  "src": "/work/web-saas.webp",
+  "w": 900,
+  "h": 2119
+ },
+ {
+  "id": "ironclad-web",
+  "cat": "web",
+  "title": "Ironclad Roofing",
+  "blurb": "Roofing contractor website",
+  "concept": true,
+  "src": "/work/web-roofing.webp",
+  "w": 900,
+  "h": 2315
+ },
+ {
+  "id": "harbor-web",
+  "cat": "web",
+  "title": "Harbor & Pine",
+  "blurb": "Boutique real estate website",
+  "concept": true,
+  "src": "/work/web-realty.webp",
+  "w": 900,
+  "h": 2190
+ },
+ {
+  "id": "kova-shop",
+  "cat": "ecommerce",
+  "title": "Kova Coffee Roasters",
+  "blurb": "Coffee store with subscriptions",
+  "concept": true,
+  "src": "/work/shop-coffee.webp",
+  "w": 900,
+  "h": 1783
+ },
+ {
+  "id": "atlas-shop",
+  "cat": "ecommerce",
+  "title": "Atlas Outdoor",
+  "blurb": "Outdoor gear store",
+  "concept": true,
+  "src": "/work/shop-outdoor.webp",
+  "w": 900,
+  "h": 1879
+ },
+ {
+  "id": "velour-shop",
+  "cat": "ecommerce",
+  "title": "Velour Skin",
+  "blurb": "Skincare store",
+  "concept": true,
+  "src": "/work/shop-skincare.webp",
+  "w": 900,
+  "h": 2017
+ },
+ {
+  "id": "pulse-app",
+  "cat": "mobile",
+  "title": "Pulse Fitness",
+  "blurb": "Gym classes and workout app",
+  "concept": true,
+  "src": "/work/app-pulse.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "kova-app",
+  "cat": "mobile",
+  "title": "Kova",
+  "blurb": "Order-ahead coffee app",
+  "concept": true,
+  "src": "/work/app-kova.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "lumen-app",
+  "cat": "mobile",
+  "title": "Lumen",
+  "blurb": "Analytics companion app",
+  "concept": true,
+  "src": "/work/app-lumen.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "northline-app",
+  "cat": "mobile",
+  "title": "Northline Dental",
+  "blurb": "Patient booking app",
+  "concept": true,
+  "src": "/work/app-northline.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "kova-logo",
+  "cat": "logo",
+  "title": "Kova",
+  "blurb": "Coffee roaster logo",
+  "concept": true,
+  "src": "/work/logo-kova.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "northline-logo",
+  "cat": "logo",
+  "title": "Northline",
+  "blurb": "Dental studio logo",
+  "concept": true,
+  "src": "/work/logo-northline.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "ironclad-logo",
+  "cat": "logo",
+  "title": "Ironclad",
+  "blurb": "Roofing company logo",
+  "concept": true,
+  "src": "/work/logo-ironclad.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "lumen-logo",
+  "cat": "logo",
+  "title": "Lumen",
+  "blurb": "Analytics brand logo",
+  "concept": true,
+  "src": "/work/logo-lumen.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "harbor-logo",
+  "cat": "logo",
+  "title": "Harbor & Pine",
+  "blurb": "Real estate logo",
+  "concept": true,
+  "src": "/work/logo-harbor.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "fern-logo",
+  "cat": "logo",
+  "title": "Fern & Field",
+  "blurb": "Florist logo",
+  "concept": true,
+  "src": "/work/logo-fern.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "summit-logo",
+  "cat": "logo",
+  "title": "Summit",
+  "blurb": "Law firm logo",
+  "concept": true,
+  "src": "/work/logo-summit.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "pulse-logo",
+  "cat": "logo",
+  "title": "Pulse",
+  "blurb": "Fitness club logo",
+  "concept": true,
+  "src": "/work/logo-pulse.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "kova-brand",
+  "cat": "branding",
+  "title": "Kova",
+  "blurb": "Brand identity and stationery",
+  "concept": true,
+  "src": "/work/brand-kova.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "harbor-brand",
+  "cat": "branding",
+  "title": "Harbor & Pine",
+  "blurb": "Brand identity and signage",
+  "concept": true,
+  "src": "/work/brand-harbor.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "lumen-brand",
+  "cat": "branding",
+  "title": "Lumen",
+  "blurb": "Brand identity and team badges",
+  "concept": true,
+  "src": "/work/brand-lumen.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "fern-brand",
+  "cat": "branding",
+  "title": "Fern & Field",
+  "blurb": "Brand identity and packaging",
+  "concept": true,
+  "src": "/work/brand-fern.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "summit-brand",
+  "cat": "branding",
+  "title": "Summit Legal",
+  "blurb": "Brand identity and stationery",
+  "concept": true,
+  "src": "/work/brand-summit.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "pulse-brand",
+  "cat": "branding",
+  "title": "Pulse",
+  "blurb": "Brand identity and merchandise",
+  "concept": true,
+  "src": "/work/brand-pulse.webp",
+  "w": 960,
+  "h": 720
+ },
+ {
+  "id": "kova-anim",
+  "cat": "video",
+  "title": "Kova",
+  "blurb": "Logo animation",
+  "concept": true,
+  "src": "/work/anim-kova.mp4",
+  "poster": "/work/anim-kova.webp",
+  "w": 960,
+  "h": 540
+ },
+ {
+  "id": "lumen-anim",
+  "cat": "video",
+  "title": "Lumen",
+  "blurb": "Product explainer animation",
+  "concept": true,
+  "src": "/work/anim-lumen.mp4",
+  "poster": "/work/anim-lumen.webp",
+  "w": 960,
+  "h": 540
+ },
+ {
+  "id": "atlas-anim",
+  "cat": "video",
+  "title": "Atlas Outdoor",
+  "blurb": "Social promo animation",
+  "concept": true,
+  "src": "/work/anim-atlas.mp4",
+  "poster": "/work/anim-atlas.webp",
+  "w": 960,
+  "h": 540
+ }
+]

@@ -13,7 +13,7 @@ import { icons } from '../data/icons';
 import { site, services, featuredReviews, money } from '../data/site';
 import ReviewCard from '../components/ReviewCard.astro';
 import packages from '../data/packages.json';
-import pf from '../data/portfolio.json';
+import { findWork } from '../data/work';
 
 const svc = Object.fromEntries(services.map((s) => [s.slug, s]));
 const cat = (k: string) => packages.find((c) => c.key === k)!;
@@ -106,17 +106,18 @@ const rest = featuredReviews.slice(1, 4);
           <button type="button" aria-pressed="false" data-f="web">Website</button>
           <button type="button" aria-pressed="false" data-f="ecommerce">E-commerce</button>
           <button type="button" aria-pressed="false" data-f="logo">Logo</button>
+          <button type="button" aria-pressed="false" data-f="branding">Branding</button>
           <button type="button" aria-pressed="false" data-f="mobile">Mobile app</button>
           <button type="button" aria-pressed="false" data-f="video">Animation</button>
         </div>
       </div>
       <div class="work-grid" id="homework">
-        <WorkItem cat="web" size="w7" src={pf.web[0].src} alt="Website design for a job search platform" tags={['Website']} i={0} />
-        <WorkItem cat="logo" size="w5" src={pf.logo[0].src} alt="Logo design for Beach Square" tags={['Logo']} i={1} />
-        <WorkItem cat="mobile" size="w5" src={pf.mobile[0].src} alt="Mobile app design" tags={['Mobile app']} i={2} />
-        <WorkItem cat="ecommerce" size="w7" src={pf.ecommerce[0].src} alt="E-commerce website design" tags={['E-commerce']} i={3} />
-        <WorkItem cat="web" src={pf.web[2].src} alt="Website design for an SEO keyword tool" tags={['Website']} i={4} />
-        <WorkItem cat="video" src={pf.video[0].src} poster={pf.video[0].poster} alt="Animated explainer video" tags={['Animation']} i={5} />
+        <WorkItem w={findWork('forestry')} size="w7" i={0} />
+        <WorkItem w={findWork('kova-logo')} size="w5" i={1} />
+        <WorkItem w={findWork('pulse-app')} size="w5" i={2} />
+        <WorkItem w={findWork('magiblooms')} size="w7" i={3} />
+        <WorkItem w={findWork('counseling')} i={4} />
+        <WorkItem w={findWork('atlas-anim')} i={5} />
       </div>
       <div class="center-row"><a class="btn btn-ghost" href="/portfolio">Browse the full portfolio <span class="arr">&rarr;</span></a></div>
     </div>
