@@ -10,7 +10,6 @@ export const site = {
   phone: { display: '(734) 415-6924', tel: '+17344156924' },
   sales: { display: '(517) 994-1695', tel: '+15179941695' },
   email: 'info@techcrafterz.com',
-  whatsapp: 'https://wa.me/17344156924',
   address: { street: '1098 Ann Arbor Rd', city: 'West Plymouth', region: 'MI', zip: '48170', country: 'US' },
   // TODO: the current site's social links are broken templates. Add the real profile URLs here.
   social: { facebook: '', twitter: '', linkedin: '' },
