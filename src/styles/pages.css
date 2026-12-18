@@ -298,3 +298,10 @@ a.c-card:hover{transform:translateX(6px);border-color:var(--accent)}
 .plan-acts{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto}
 .plan-acts .btn{justify-content:center}
 .plan-quote{align-self:center;font-size:14px;color:var(--muted)}
+
+/* Trustpilot link */
+.tp-band{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:32px;padding:20px 24px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--text);transition:transform .4s var(--ease),border-color .3s}
+.tp-band:hover{transform:translateY(-3px);border-color:#00B67A}
+.tp-stars{display:flex;gap:3px}.tp-stars svg{background:#00B67A;color:#fff;padding:3px;border-radius:2px}
+.tp-band b{display:block;font-size:18px}.tp-band small{color:var(--muted);font-size:14px}
+.tp-go{margin-left:auto;font-weight:600;color:#00B67A}

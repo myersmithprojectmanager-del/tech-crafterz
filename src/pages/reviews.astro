@@ -16,10 +16,15 @@ import { reviews, site } from '../data/site';
         <div><strong data-count="90" data-suffix="%">90%</strong><span>Returning customers</span></div>
         <div><strong data-count="5000" data-suffix="+">5k+</strong><span>Projects delivered</span></div>
       </div>
+      <a class="tp-band rv" href={site.trustpilot} target="_blank" rel="noopener">
+        <span class="tp-stars" aria-hidden="true">{[0,1,2,3,4].map(() => <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.1L12 17.6 5.8 21.3l1.6-7.1L2 9.5l7.1-.6z"/></svg>)}</span>
+        <span><b>Read our reviews on Trustpilot</b><small>Independent reviews from verified Tech Crafterz clients</small></span>
+        <span class="tp-go">Trustpilot <span class="arr">&rarr;</span></span>
+      </a>
       <div class="rev-grid">{reviews.map((r) => <ReviewCard r={r} />)}</div>
       <div class="trust-band rv" style="margin-top:32px">
-        <div><h2 style="font-size:clamp(26px,3vw,36px)">Worked with us before?</h2><p style="margin-top:8px">Share your experience by leaving a review.</p></div>
-        <a class="btn btn-ghost" href={`mailto:${site.email}?subject=My%20review%20of%20Tech%20Crafterz`}>Leave a review</a>
+        <div><h2 style="font-size:clamp(26px,3vw,36px)">Worked with us before?</h2><p style="margin-top:8px">Share your experience by leaving a review on Trustpilot.</p></div>
+        <a class="btn btn-ghost" href="https://www.trustpilot.com/evaluate/techcrafterz.com" target="_blank" rel="noopener">Leave a review</a>
       </div>
     </div>
   </section>

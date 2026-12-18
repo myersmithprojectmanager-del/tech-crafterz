@@ -14,6 +14,7 @@ export const site = {
   // TODO: the current site's social links are broken templates. Add the real profile URLs here.
   social: { facebook: '', twitter: '', linkedin: '' },
   // Forms post to our own Vercel function, which emails the details (see src/lib/mail.ts).
+  trustpilot: 'https://www.trustpilot.com/review/techcrafterz.com',
   formEndpoint: '/api/form',
   // Live chat: paste the chatbot's link or embed hook here later. Until then the chat button shows a placeholder.
   chatUrl: '',
