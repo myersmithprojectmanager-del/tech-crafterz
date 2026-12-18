@@ -13,7 +13,7 @@ import ReviewCard from '../../components/ReviewCard.astro';
 import Faq from '../../components/Faq.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
 import { icons } from '../../data/icons';
-import { services, reviews, site, money, type Service } from '../../data/site';
+import { services, reviews, featuredReviews, site, money, type Service } from '../../data/site';
 import packages from '../../data/packages.json';
 import pf from '../../data/portfolio.json';
 
@@ -33,9 +33,9 @@ const work: Item[] = s.portfolio.flatMap((c) =>
 );
 const catLabel: Record<string, string> = { web: 'Website', ecommerce: 'E-commerce', logo: 'Logo', branding: 'Branding', mobile: 'Mobile app', video: 'Animation' };
 
-const tagMatch: Record<string, string> = { 'website-design': 'Website', 'logo-design': 'Logo design', 'digital-marketing': 'Digital marketing' };
+const tagMatch: Record<string, string> = { 'website-design': 'Website', 'logo-design': 'Logo', 'e-commerce': 'E-commerce', hosting: 'Hosting' };
 const rel = reviews.filter((r) => r.tag === tagMatch[s.slug]);
-const revs = (rel.length >= 2 ? rel : reviews).slice(0, 3);
+const revs = s.slug === 'website-design' ? featuredReviews.slice(1, 4) : [...rel, ...featuredReviews.filter((r) => !rel.includes(r))].slice(0, 3);
 const others = services.filter((x) => x.slug !== s.slug).slice(0, 4);
 
 const schema = [{

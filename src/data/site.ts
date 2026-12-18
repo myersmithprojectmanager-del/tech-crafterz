@@ -1,3 +1,4 @@
+import trustpilotData from './trustpilot.json';
 // Site-wide content. Copy comes from the current techcrafterz.com unless marked otherwise.
 
 export const site = {
@@ -250,48 +251,11 @@ export const services: Service[] = [
   },
 ];
 
-export const reviews = [
-  {
-    title: 'I highly recommend this team',
-    body: 'My marketing game has changed since I connected with these guys. Their digital marketing team is competent and has increased engagement on all my media platforms and profiles. I was able to make double the sales in just three months of connecting with them.',
-    tag: 'Digital marketing',
-  },
-  {
-    title: 'Super satisfied with their work',
-    body: 'These guys are the absolute best! I connected with Sean, and he was super communicative and understanding throughout. I didn’t know where to start with the development and design of my website, but they made sure I understood every aspect. Even with all the changes, they stayed patient.',
-    tag: 'Website',
-  },
-  {
-    title: 'Literally crafters of perfection',
-    body: 'The team at Tech Crafterz is literally crafters of perfection and ensures high quality in every aspect. The whole team was very communicative and made sure all my changes and revisions were delivered on time. I am delighted with their services!',
-    tag: 'Website',
-  },
-  {
-    title: 'Patient, honest and creative',
-    body: 'Thank you so much for what you did for me. I like your work, your flexibility, cooperation and creativity. You gave me different logos to choose from, which shows how patient you are. I liked your honesty, and you were ready to take my calls anytime.',
-    tag: 'Logo design',
-  },
-  {
-    title: 'Just like I wanted it',
-    body: 'Great job Tech Crafterz! I now have the website just like I wanted it. I absolutely loved the customer service and of course, the creativity and skills of their team.',
-    tag: 'Website',
-  },
-  {
-    title: 'Better than my expectations',
-    body: 'I loved that the team listened to my requests every time. Their design team is amazing. I got the logo for my photography studio and it looks even better than I expected. Thank you so much!',
-    tag: 'Logo design',
-  },
-  {
-    title: 'Done in less than a week',
-    body: 'Tech Crafterz is really underrated. I hired them to design a website and they did such an amazing job. They included everything I wanted and completed the whole project in less than a week.',
-    tag: 'Website',
-  },
-  {
-    title: 'Delivers on all fronts',
-    body: 'I bought their services to get a website and liked how they explained everything to me and asked what I wanted included. I loved the effort they put into my website, and they completed my project in the given time.',
-    tag: 'Website',
-  },
-];
+// Real client reviews from Trustpilot, word for word. Edit src/data/trustpilot.json to add more.
+export type Review = { title: string; body: string; tag: string; name: string; date: string; rating: number; verified?: boolean };
+export const reviews: Review[] = (trustpilotData as any[]).map((r) => ({ title: r.title, body: r.text, tag: r.tag, name: r.name, date: r.date, rating: r.rating, verified: r.verified }));
+const pick = (name: string, date?: string) => reviews.find((r) => r.name === name && (!date || r.date === date))!;
+export const featuredReviews: Review[] = [pick('Laura Bennett'), pick('Brett Bernard'), pick('Justin Carpenter', '2025-12-30'), pick('Rachel Plesscher'), pick('Liz Owens'), pick('Shing Pan')];
 
 export const process = [
   { title: 'Project plan', body: 'Jot down a project plan with us.' },

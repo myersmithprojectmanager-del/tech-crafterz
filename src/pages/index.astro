@@ -10,7 +10,8 @@ import Faq from '../components/Faq.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import Icon from '../components/Icon.astro';
 import { icons } from '../data/icons';
-import { site, services, reviews, money } from '../data/site';
+import { site, services, featuredReviews, money } from '../data/site';
+import ReviewCard from '../components/ReviewCard.astro';
 import packages from '../data/packages.json';
 import pf from '../data/portfolio.json';
 
@@ -22,8 +23,8 @@ const featured = [
   { label: 'E-commerce', from: cat('ecommerce').items[0], desc: 'Online stores that are easy to manage.', feats: ['Up to 1000 products', 'Shopping cart and payments', 'Content management system', 'Dedicated designer and developer'], key: 'ecommerce' },
 ];
 const marquee = ['Website design', 'App development', 'E-commerce', 'Logo design', 'Branding', 'Video animation', 'Digital marketing', 'SMM', 'Hosting'];
-const lead = reviews[0];
-const rest = reviews.slice(1, 4);
+const lead = featuredReviews[0];
+const rest = featuredReviews.slice(1, 4);
 ---
 <Base title="Tech Crafterz | Custom Website, App, Logo Design and Digital Marketing Agency" description="Tech Crafterz builds custom websites, apps, logos, animation and e-commerce stores, and grows brands with digital marketing. 5k+ projects delivered. Get a free quote in under 6 hours.">
   <section class="hero">
@@ -148,23 +149,17 @@ const rest = reviews.slice(1, 4);
       <div class="quotes">
         <figure class="quote lead spot rv">
           <div class="qmark" aria-hidden="true">“</div>
-          <h3>{lead.title}</h3>
+          {lead.title && <h3>{lead.title}</h3>}
           <blockquote>{lead.body}</blockquote>
           <svg class="qchart" viewBox="0 0 400 150" fill="none" aria-hidden="true">
             <path d="M0 140h400M0 95h400M0 50h400" stroke="#fff" stroke-opacity=".15"></path>
             <path class="qline" d="M0 130C40 128 70 118 100 120S160 104 200 98 260 70 300 54 360 24 400 10" stroke="#FFB48A" stroke-width="3.5" stroke-linecap="round"></path>
             <circle class="qdot" cx="400" cy="10" r="7" fill="#FFB48A"></circle>
-            <text x="0" y="24" fill="#fff" font-size="22" font-weight="700" font-family="Bricolage Grotesque,sans-serif">2x sales in 3 months</text>
+            <text x="0" y="24" fill="#fff" font-size="22" font-weight="700" font-family="Bricolage Grotesque,sans-serif">A noticeable uptick in sales</text>
           </svg>
-          <figcaption class="who"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>Client review, digital marketing</figcaption>
+          <figcaption class="who"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><span class="rv-name"><b>{lead.name}</b><small>E-commerce client · Trustpilot</small></span></figcaption>
         </figure>
-        {rest.map((r) => (
-          <figure class="quote spot rv">
-            <h3>{r.title}</h3>
-            <blockquote>{r.body}</blockquote>
-            <figcaption class="who"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>Client review, {r.tag.toLowerCase()}</figcaption>
-          </figure>
-        ))}
+        {rest.map((r) => <ReviewCard r={r} />)}
       </div>
     </div>
   </section>

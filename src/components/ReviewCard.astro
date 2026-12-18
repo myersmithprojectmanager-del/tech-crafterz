@@ -1,9 +1,14 @@
 ---
-interface Props { r: { title: string; body: string; tag: string } }
+import type { Review } from '../data/site';
+interface Props { r: Review }
 const { r } = Astro.props;
+const when = new Date(`${r.date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 ---
 <figure class="quote spot rv">
-  <h3>{r.title}</h3>
+  {r.title && <h3>{r.title}</h3>}
   <blockquote>{r.body}</blockquote>
-  <figcaption class="who"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>Client review, {r.tag.toLowerCase()}</figcaption>
+  <figcaption class="who">
+    <span class="stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}<span class="dim">{'★'.repeat(5 - r.rating)}</span></span>
+    <span class="rv-name"><b>{r.name}</b><small>{when} · <a href="https://www.trustpilot.com/review/techcrafterz.com" target="_blank" rel="noopener">Trustpilot</a>{r.verified && ' · Verified'}</small></span>
+  </figcaption>
 </figure>
