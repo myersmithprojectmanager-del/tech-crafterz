@@ -66,6 +66,7 @@ const org = {
       (function () { var t = null; try { t = localStorage.getItem('tc-theme'); } catch (e) {} if (!t) { t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } document.documentElement.dataset.theme = t; document.documentElement.classList.add('js'); if (/[?&]static\b/.test(location.search)) document.documentElement.classList.add('static'); })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
