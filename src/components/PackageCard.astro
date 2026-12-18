@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { icons } from '../data/icons';
 import { money } from '../data/site';
+import { packageId } from '../data/shop';
 interface Props { pkg: { name: string; price: number; desc: string; features: string[]; rush: string }; pop?: boolean; show?: number }
 const { pkg, pop = false, show = 7 } = Astro.props;
 const first = pkg.features.slice(0, show);
@@ -20,5 +21,8 @@ const rest = pkg.features.slice(show);
     </details>
   )}
   {pkg.rush && <p class="rush"><Icon d={icons.bolt} size={16} />{pkg.rush}</p>}
-  <a class={`btn ${pop ? 'btn-primary' : 'btn-ghost'}`} href={`/contact?package=${encodeURIComponent(pkg.name)}`}>Get started</a>
+  <div class="plan-acts">
+    <a class={`btn ${pop ? 'btn-primary' : 'btn-ghost'}`} href={`/checkout?package=${packageId(pkg.name)}`}>Buy now</a>
+    <a class="ul plan-quote" href={`/contact?package=${encodeURIComponent(pkg.name)}`}>or get a custom quote</a>
+  </div>
 </article>

@@ -1,6 +1,7 @@
 // Design studio: live preview, controls, downloads and print pricing.
 import { products, papers, palettes, fonts, rush, type ProductId } from '../data/studio';
 import { render, fit, qrTarget, type Design } from './studio-render';
+import { startPayment } from './pay';
 
 const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T>(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => [...c.querySelectorAll<T>(s)];
@@ -364,6 +365,9 @@ if (root) {
     mount(mini, 0);
     const set = (n: string, v: string) => { const i = $<HTMLInputElement>(`[name="${n}"]`, form); if (i) i.value = v; };
     set('product', q.p.name); set('quantity', String(q.qty)); set('paper', q.paper.name); set('rush', O.rush ? 'Yes' : 'No'); set('price', money(q.total)); set('template', S.template);
+    set('productId', q.p.id); set('paperId', q.paper.id);
+    const payBtn = $<HTMLButtonElement>('button[type="submit"]', form);
+    if (payBtn) payBtn.innerHTML = `Pay ${money(q.total)} securely <span class="arr">&rarr;</span>`;
     const { logo, ...rest } = S;
     set('design', JSON.stringify({ ...rest, logo: logo ? 'uploaded (ask customer for file)' : 'none' }));
     set('name', S.name === defaults.name ? '' : S.name);
@@ -375,21 +379,19 @@ if (root) {
   $$('[data-close]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const endpoint = form.dataset.endpoint;
-    const done = () => {
-      form.innerHTML = `<div class="sent"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 29l7 7 15-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Your print order is in!</h3><p>We’ll email a final proof within a few hours. Nothing is printed until you approve it.</p><button type="button" class="btn btn-primary" data-close>Back to my design</button></div>`;
-      $$('[data-close]', form).forEach((b) => b.addEventListener('click', () => dlg.close()));
-    };
-    if (!endpoint) { done(); return; }
+    const bad = $$<HTMLInputElement>('input[required],textarea[required]', form).find((i) => !i.checkValidity());
+    if (bad) { bad.reportValidity(); return; }
+    // Pay on Authorize.net's secure page. The server re-prices the order and emails the team.
     const btn = $<HTMLButtonElement>('button[type="submit"]', form);
-    btn.disabled = true; btn.textContent = 'Sending…';
+    const label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Opening secure payment…';
+    $('.form-err', form).textContent = '';
     try {
-      const r = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!r.ok) throw new Error(String(r.status));
-      done();
-    } catch {
-      btn.disabled = false; btn.textContent = 'Try again';
-      $('.form-err', form).textContent = 'Your order didn’t send. Please try again, or call (734) 415-6924.';
+      await startPayment(new FormData(form));
+    } catch (x) {
+      btn.disabled = false; btn.innerHTML = label;
+      $('.form-err', form).textContent = (x as Error).message;
+      (window as any).turnstile?.reset?.();
     }
   });
 

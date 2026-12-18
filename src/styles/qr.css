@@ -1,0 +1,54 @@
+/* Free QR code generator */
+.qr{padding-top:24px}
+.qr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.qr-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:28px;display:flex;flex-direction:column;gap:24px}
+.qr-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--bg-2);border-radius:18px}
+.qr-tab{flex:1 1 auto;min-height:42px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--muted);font:500 14.5px Geist,sans-serif;cursor:pointer;transition:background .25s var(--ease),color .25s,transform .3s var(--spring)}
+.qr-tab:hover{color:var(--text)}
+.qr-tab[aria-selected="true"]{background:var(--btn);color:#fff;transform:scale(1.03);box-shadow:0 8px 20px -10px var(--violet)}
+.qr-fields>div{display:flex;flex-direction:column;gap:12px;animation:qrIn .35s var(--ease)}
+@keyframes qrIn{from{opacity:0;transform:translateY(8px)}}
+.qr-panel .field{color:var(--text)}
+.qr-panel .field input,.qr-panel .field textarea,.qr-panel .field select{font:400 16px Geist,sans-serif;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);transition:border-color .2s,box-shadow .2s}
+.qr-panel .field input:focus,.qr-panel .field textarea:focus,.qr-panel .field select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(123,77,255,.18)}
+.qr-style{display:grid;gap:18px;padding-top:20px;border-top:1px solid var(--line)}
+.qr-label{display:block;font-size:14px;font-weight:500;margin-bottom:10px}
+.qr-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.qr-sw{position:relative;width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;transition:transform .3s var(--spring)}
+.qr-sw:hover{transform:scale(1.1)}
+.qr-sw input[type="radio"]{position:absolute;opacity:0;inset:0;cursor:pointer}
+.qr-sw:has(input:checked){box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent);transform:scale(1.06)}
+.qr-sw:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+.qr-custom{background:conic-gradient(#ff4d4d,#ffd84d,#4dff88,#4dd2ff,#7b4dff,#ff4dd2,#ff4d4d);overflow:hidden}
+.qr-custom input{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;cursor:pointer}
+.qr-custom.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
+.qr-clear{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/12px 12px}
+.qr-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qr-logo{position:relative;cursor:pointer}
+.qr-logo input{position:absolute;opacity:0;width:1px;height:1px}
+.qr-logo span{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px dashed var(--line);color:var(--text);font-size:15px;transition:border-color .2s,background .2s}
+.qr-logo:hover span,.qr-logo input:focus-visible+span{border-color:var(--violet);background:var(--bg-2)}
+.qr-logo b{font-weight:500;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qr-remove{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.qr-range{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px;font-weight:500}
+.qr-range output{color:var(--muted);font-weight:400}
+.qr-range input{grid-column:1/-1;accent-color:var(--violet)}
+
+.qr-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:18px}
+.qr-preview{position:relative;display:grid;place-items:center;gap:12px;padding:32px;border-radius:var(--r-md);background:radial-gradient(120% 90% at 50% 0%,var(--glow),transparent 70%),var(--surface);border:1px solid var(--line);overflow:hidden}
+.qr-preview canvas{width:min(300px,100%)!important;height:auto!important;aspect-ratio:1;border-radius:16px;box-shadow:0 30px 60px -30px rgba(18,9,31,.6);background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;transition:transform .5s var(--spring)}
+.qr-preview.bump canvas{transform:scale(.97)}
+.qr-mark{position:absolute;left:-10%;right:-10%;top:44%;padding:10px 0;text-align:center;transform:rotate(-12deg);background:rgba(18,9,31,.82);color:#fff;font:800 20px "Bricolage Grotesque",sans-serif;letter-spacing:.3em;text-transform:uppercase;pointer-events:none;transition:opacity .5s,transform .6s var(--ease)}
+.qr-preview.open .qr-mark{opacity:0;transform:rotate(-12deg) scale(1.2)}
+.qr-hint{margin:0;font-size:13.5px;color:var(--muted)}
+.qr-gate h2{font-size:26px}
+.qr-gate p{margin:0;color:#4A3B66;font-size:15px}
+.qr-locked,.qr-unlocked{display:flex;flex-direction:column;gap:14px}
+.qr-unlocked{animation:qrIn .5s var(--ease)}
+.qr-fine{color:#6B5C88;font-size:12.5px}
+.qr-dl{display:flex;gap:10px;flex-wrap:wrap}
+.qr-dl .btn{flex:1;justify-content:center}
+.qr-gate .btn-ghost{color:var(--plum-900);box-shadow:inset 0 0 0 1.5px #DDD3F0}
+
+@media (max-width:900px){.qr-grid{grid-template-columns:1fr}.qr-side{position:static}}
+@media (max-width:560px){.qr-panel{padding:20px}.qr-panel .two{grid-template-columns:1fr}}

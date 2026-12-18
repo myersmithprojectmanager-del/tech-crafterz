@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Turnstile from '../components/Turnstile.astro';
+import { site } from '../data/site';
+import '../styles/qr.css';
+
+const types = [
+  { id: 'url', label: 'Website' },
+  { id: 'text', label: 'Text' },
+  { id: 'email', label: 'Email' },
+  { id: 'phone', label: 'Phone' },
+  { id: 'sms', label: 'SMS' },
+  { id: 'wifi', label: 'Wi-Fi' },
+  { id: 'vcard', label: 'Contact card' },
+];
+const colors = ['#12091F', '#4B1FC2', '#0B4F8A', '#1E5B3F', '#C2410C', '#9D174D'];
+const faqs = [
+  { q: 'Is the QR code generator really free?', a: 'Yes. Make as many QR codes as you like, download them as PNG or SVG and use them anywhere, including on printed materials. We only ask for your email once.' },
+  { q: 'Do these QR codes expire?', a: 'No. These are static QR codes, so the information is stored in the code itself. They keep working forever and there is no tracking or redirect in between.' },
+  { q: 'Which format should I download?', a: 'Use SVG for print, signage and design software because it stays sharp at any size. Use PNG for websites, email and social media.' },
+  { q: 'Can I add my logo?', a: 'Yes. Upload your logo and we place it in the middle of the code. We switch on the highest error correction automatically so the code still scans. Always test it with your phone before printing.' },
+  { q: 'How big should I print my QR code?', a: 'At least 2 × 2 cm (about 0.8 in) for business cards, and bigger when people scan it from further away. A good rule is 1 cm of code for every 10 cm of scanning distance.' },
+];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Free QR Code Generator by Tech Crafterz', url: `${site.url}/qr-code-generator`,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description: 'Create free QR codes for websites, Wi-Fi, contact cards, email, phone and SMS. Add your colours and logo, then download PNG or SVG.',
+}];
+---
+<Base title="Free QR Code Generator with Logo" description="Make a free QR code for your website, Wi-Fi, contact card, email, phone or SMS. Pick your colours, add your logo and download a high-resolution PNG or SVG." schema={schema}>
+  <PageHero crumbs={[{ href: '/qr-code-generator', label: 'QR code generator' }]} eyebrow="Free" title="Make a QR code in seconds" lede="Pick what your code should open, make it match your brand and download it in high resolution. Free forever, with no expiry and no tracking." compact cta={false}>
+    <span slot="tag">PNG and SVG downloads</span>
+  </PageHero>
+
+  <section class="qr" aria-label="QR code generator">
+    <div class="wrap qr-grid">
+      <div class="qr-panel rv">
+        <div class="qr-tabs" role="tablist" aria-label="What should the QR code open?">
+          {types.map((t, i) => <button type="button" role="tab" class="qr-tab" data-type={t.id} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
+        </div>
+
+        <div class="qr-fields" id="qrFields">
+          <div data-for="url"><label class="field">Website address<input name="url" type="url" inputmode="url" placeholder="https://www.example.com" value="https://www.techcrafterz.com" /></label></div>
+          <div data-for="text" hidden><label class="field">Your text<textarea name="text" rows="3" maxlength="900" placeholder="Anything you want people to read"></textarea></label></div>
+          <div data-for="email" hidden>
+            <label class="field">Email address<input name="mail" type="email" placeholder="hello@example.com" /></label>
+            <div class="two"><label class="field">Subject<input name="mailSubject" /></label><label class="field">Message<input name="mailBody" /></label></div>
+          </div>
+          <div data-for="phone" hidden><label class="field">Phone number<input name="phone" type="tel" placeholder="+1 734 415 6924" /></label></div>
+          <div data-for="sms" hidden>
+            <div class="two"><label class="field">Phone number<input name="smsPhone" type="tel" /></label><label class="field">Message<input name="smsBody" /></label></div>
+          </div>
+          <div data-for="wifi" hidden>
+            <div class="two"><label class="field">Network name<input name="ssid" /></label><label class="field">Password<input name="wifiPass" /></label></div>
+            <label class="field">Security<select name="wifiEnc"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></label>
+          </div>
+          <div data-for="vcard" hidden>
+            <div class="two"><label class="field">First name<input name="vFirst" /></label><label class="field">Last name<input name="vLast" /></label></div>
+            <div class="two"><label class="field">Company<input name="vOrg" /></label><label class="field">Job title<input name="vTitle" /></label></div>
+            <div class="two"><label class="field">Phone<input name="vPhone" type="tel" /></label><label class="field">Email<input name="vEmail" type="email" /></label></div>
+            <label class="field">Website<input name="vUrl" type="url" /></label>
+          </div>
+        </div>
+
+        <div class="qr-style">
+          <div>
+            <span class="qr-label">Code colour</span>
+            <div class="qr-swatches">
+              {colors.map((c, i) => <label class="qr-sw" style={`--c:${c}`}><input type="radio" name="fg" value={c} checked={i === 0} /><span class="sr-only">{c}</span></label>)}
+              <label class="qr-sw qr-custom" title="Pick any colour"><input type="color" name="fgCustom" value="#7B4DFF" /><span class="sr-only">Custom colour</span></label>
+            </div>
+          </div>
+          <div>
+            <span class="qr-label">Background</span>
+            <div class="qr-swatches">
+              <label class="qr-sw" style="--c:#FFFFFF"><input type="radio" name="bg" value="#FFFFFF" checked /><span class="sr-only">White</span></label>
+              <label class="qr-sw" style="--c:#FAF8FE"><input type="radio" name="bg" value="#FAF8FE" /><span class="sr-only">Lilac white</span></label>
+              <label class="qr-sw" style="--c:#FFF4EC"><input type="radio" name="bg" value="#FFF4EC" /><span class="sr-only">Cream</span></label>
+              <label class="qr-sw qr-clear"><input type="radio" name="bg" value="transparent" /><span class="sr-only">Transparent</span></label>
+            </div>
+          </div>
+          <div class="qr-row">
+            <label class="qr-logo"><input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" /><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" /></svg><b id="qrLogoName">Add your logo</b></span></label>
+            <button type="button" class="qr-remove" id="qrLogoRm" hidden>Remove logo</button>
+          </div>
+          <label class="qr-range">Size <output id="qrSizeOut">1024 px</output><input type="range" name="size" min="512" max="2048" step="256" value="1024" /></label>
+        </div>
+      </div>
+
+      <div class="qr-side">
+        <div class="qr-preview rv" id="qrPreview">
+          <canvas id="qrCanvas" width="360" height="360" aria-label="QR code preview" role="img"></canvas>
+          <span class="qr-mark" id="qrMark" aria-hidden="true">Preview</span>
+          <p class="qr-hint" id="qrHint">Point your phone camera here to test it</p>
+        </div>
+
+        <form class="qr-gate" id="qrGate" data-endpoint={site.formEndpoint} novalidate>
+          <div class="qr-locked" id="qrLocked">
+            <h2>Get your QR code</h2>
+            <p>Enter your email to unlock the downloads. We’ll also send you a copy.</p>
+            <input type="hidden" name="_form" value="qr" />
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="two"><label class="field">Email<input name="email" type="email" required autocomplete="email" /></label><label class="field">Name (optional)<input name="name" autocomplete="name" /></label></div>
+            <label class="check"><input type="checkbox" name="consent" value="yes" /><span>Send me design tips and offers from Tech Crafterz. Unsubscribe any time.</span></label>
+            <Turnstile />
+            <p class="form-err" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary mag">Unlock my QR code <span class="arr">&rarr;</span></button>
+            <small class="qr-fine">By continuing you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+          </div>
+          <div class="qr-unlocked" id="qrUnlocked" hidden>
+            <h2>Your QR code is ready</h2>
+            <p>Download it below. Test it with your phone before you print.</p>
+            <div class="qr-dl">
+              <button type="button" class="btn btn-primary" data-dl="png">Download PNG</button>
+              <button type="button" class="btn btn-ghost" data-dl="svg">Download SVG</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="QR code questions" />
+
+  <script>
+    import '../scripts/qr.ts';
+  </script>
+</Base>

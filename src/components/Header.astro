@@ -68,6 +68,7 @@ const svcActive = path.startsWith('/services');
         </div>
       </details>
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href="/qr-code-generator">Free QR code generator</a>
       <a href={`tel:${site.phone.tel}`}>Call {site.phone.display}</a>
     </div>
   </nav>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base title="Payment cancelled" description="Your Tech Crafterz payment was cancelled." noindex>
+  <section class="pay-done">
+    <div class="wrap pay-card rv">
+      <h1>Your payment was cancelled</h1>
+      <p class="lede">No money was taken. If something went wrong or you have a question before paying, we’re happy to help.</p>
+      <div class="pay-acts"><a class="btn btn-primary" href="/packages">Back to packages</a><a class="btn btn-ghost" href="/design-studio">Back to the design studio</a><a class="btn btn-ghost" href={`tel:${site.phone.tel}`}>Call {site.phone.display}</a></div>
+    </div>
+  </section>
+</Base>

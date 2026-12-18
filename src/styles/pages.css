@@ -23,7 +23,7 @@ form .legend{font-size:20px;margin-bottom:12px}
 .field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(123,77,255,.15)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#4A3B66;cursor:pointer}
 .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--violet);flex:none}
-.consent{font-size:12.5px;color:#6B5C88;margin:0}
+.cookie-bar{font-size:12.5px;color:#6B5C88;margin:0}
 .consent a{color:inherit}
 .fstep{display:flex;flex-direction:column;gap:18px}
 .fstep[hidden]{display:none}
@@ -236,3 +236,65 @@ a.c-card:hover{transform:translateX(6px);border-color:var(--accent)}
 .static .rv,.static .words .w>span{opacity:1!important;transform:none!important}
 
 .ph-count{opacity:.55;margin-left:2px;font-size:13px}
+
+/* ---------- live chat placeholder ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chat{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.chat-btn{position:relative;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--violet),#4B1FC2);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px var(--violet);transition:transform .4s var(--spring)}
+.chat-btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--violet);animation:ring 2.4s ease-out infinite}
+.chat-btn:hover{transform:scale(1.08)}
+.chat-btn svg{transition:transform .4s var(--spring)}.chat-btn:hover svg{transform:rotate(-10deg)}
+.chat-btn[aria-expanded="true"] .chat-tip{display:none}
+.chat-btn[aria-expanded="true"]::before{animation:none;opacity:0}
+.chat-tip{position:absolute;right:72px;background:var(--surface);color:var(--text);border:1px solid var(--line);font-size:14px;white-space:nowrap;padding:8px 14px;border-radius:999px;opacity:0;transform:translateX(8px);transition:all .3s var(--ease);pointer-events:none}
+.chat-btn:hover .chat-tip{opacity:1;transform:none}
+.chat-pop{width:min(340px,calc(100vw - 40px));background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -20px rgba(18,9,31,.55);transform-origin:100% 100%;animation:chatIn .45s var(--spring)}
+@keyframes chatIn{from{opacity:0;transform:translateY(12px) scale(.9)}}
+.chat-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chat-dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.chat-x{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.chat-x:hover{background:var(--bg-2);color:var(--text)}
+.chat-bubble{background:var(--bg-2);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+.chat-acts{display:grid;gap:8px}
+.chat-acts .btn{justify-content:center;width:100%}
+
+/* ---------- cookie consent ---------- */
+.cookie-bar{position:fixed;left:20px;bottom:20px;z-index:61;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 30px 60px -20px rgba(18,9,31,.5);animation:chatIn .5s var(--spring)}
+.cookie-bar p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.cookie-bar div{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:640px){.cookie-bar{left:12px;right:96px;bottom:12px}}
+
+/* ---------- spam check ---------- */
+.ts{margin:8px 0}
+
+/* ---------- checkout ---------- */
+.co{padding-top:24px}
+.co-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.co-sum{position:sticky;top:96px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:28px}
+.co-sum small{color:var(--accent);font-weight:500}
+.co-sum h2{font-size:30px;margin:6px 0}
+.co-price{font:800 40px "Bricolage Grotesque",sans-serif}
+.co-sum ul{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px;font-size:15px}
+.co-sum li{display:flex;gap:10px;align-items:flex-start}.co-sum li svg{flex:none;margin-top:4px;color:var(--accent)}
+.co-more{color:var(--muted);padding-left:26px}
+.co-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.co-total b{font:800 28px "Bricolage Grotesque",sans-serif}
+.co-change{display:inline-block;margin-top:14px;font-size:14px;color:var(--muted)}
+.co-form h2{font-size:28px}
+.co-safe{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#4A3B66;margin:0}.co-safe svg{flex:none;margin-top:3px}
+.co-fine{color:#6B5C88;font-size:12.5px}
+.co-pay{justify-content:center}
+@media (max-width:900px){.co-grid{grid-template-columns:1fr}.co-sum{position:static}}
+
+/* ---------- payment result ---------- */
+.pay-done{min-height:70vh;display:grid;place-items:center;padding-top:160px}
+.pay-card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;max-width:720px}
+.pay-card .lede{margin:0 auto}
+.pay-tick{color:var(--accent)}
+.pay-tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:tick .8s .3s var(--ease) forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+.pay-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+.plan-acts{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto}
+.plan-acts .btn{justify-content:center}
+.plan-quote{align-self:center;font-size:14px;color:var(--muted)}

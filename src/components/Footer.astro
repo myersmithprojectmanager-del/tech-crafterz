@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
       </div>
       <div><h4>Services</h4><ul>{services.slice(0, 5).map((s) => <li><a class="ul" href={`/services/${s.slug}`}>{s.name}</a></li>)}</ul></div>
       <div><h4>Grow</h4><ul>{services.slice(5).map((s) => <li><a class="ul" href={`/services/${s.slug}`}>{s.name}</a></li>)}<li><a class="ul" href="/packages">Packages</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a class="ul" href="/portfolio">Portfolio</a></li><li><a class="ul" href="/design-studio">Free design studio</a></li><li><a class="ul" href="/reviews">Reviews</a></li><li><a class="ul" href="/contact">Contact us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a class="ul" href="/portfolio">Portfolio</a></li><li><a class="ul" href="/design-studio">Free design studio</a></li><li><a class="ul" href="/qr-code-generator">Free QR code generator</a></li><li><a class="ul" href="/reviews">Reviews</a></li><li><a class="ul" href="/contact">Contact us</a></li></ul></div>
     </div>
     <div class="legal"><span>© {year} {site.legalName}</span><div><a class="ul" href="/terms-and-conditions">Terms and conditions</a><a class="ul" href="/privacy-policy">Privacy policy</a></div></div>
   </div>

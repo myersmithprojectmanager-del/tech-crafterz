@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base title="Payment received" description="Thanks for your payment to Tech Crafterz." noindex>
+  <section class="pay-done">
+    <div class="wrap pay-card rv">
+      <svg class="pay-tick" width="88" height="88" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="3" /><path d="M17 29l7 7 15-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <h1>Thank you, your payment went through</h1>
+      <p class="lede">Your order number is <b id="inv">on its way to your inbox</b>. We’re emailing your confirmation now, and a project manager will contact you shortly to get started.</p>
+      <div class="pay-acts"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-ghost" href={`tel:${site.phone.tel}`}>Call {site.phone.display}</a></div>
+    </div>
+  </section>
+  <script>
+    const inv = new URLSearchParams(location.search).get('invoice');
+    if (inv && /^[A-Z0-9]{4,20}$/.test(inv)) document.getElementById('inv')!.textContent = inv;
+    try { sessionStorage.removeItem('tc-invoice'); localStorage.removeItem('tc-studio-order'); } catch {}
+  </script>
+</Base>

@@ -1,0 +1,98 @@
+---
+// Private list of leads, orders and payments saved by the site. Protected by ADMIN_PASSWORD
+// (any username). Add ?export=leads or ?export=orders to download a CSV.
+import { env } from '../lib/env';
+import { recent, storeReady } from '../lib/store';
+import { money } from '../data/site';
+export const prerender = false;
+
+const pass = env('ADMIN_PASSWORD');
+const header = Astro.request.headers.get('authorization') || '';
+const given = header.startsWith('Basic ') ? Buffer.from(header.slice(6), 'base64').toString().split(':').slice(1).join(':') : '';
+if (!pass || given !== pass) {
+  return new Response(pass ? 'Sign in required' : 'Set ADMIN_PASSWORD in Vercel to use this page.', {
+    status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Tech Crafterz admin"', 'cache-control': 'no-store' },
+  });
+}
+Astro.response.headers.set('cache-control', 'no-store');
+Astro.response.headers.set('x-robots-tag', 'noindex');
+
+let leads: Record<string, any>[] = [], orders: Record<string, any>[] = [], payments: Record<string, any>[] = [], error = '';
+if (storeReady()) {
+  try { [leads, orders, payments] = await Promise.all([recent('leads'), recent('orders'), recent('payments')]); }
+  catch (e) { error = (e as Error).message; }
+}
+const paid = new Map(payments.map((p) => [p.invoice, p]));
+orders = orders.map((o) => (o.invoice && paid.has(o.invoice) ? { ...o, status: 'paid', transactionId: paid.get(o.invoice).transactionId } : o));
+
+const exp = Astro.url.searchParams.get('export');
+if (exp === 'leads' || exp === 'orders') {
+  const rows = (exp === 'leads' ? leads : orders).map(({ design, ...r }) => ({ ...r, details: r.details ? JSON.stringify(r.details) : undefined }));
+  const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+  const cell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => cell((r as any)[c])).join(','))].join('\n');
+  return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="techcrafterz-${exp}.csv"`, 'cache-control': 'no-store' } });
+}
+const when = (s: string) => new Date(s).toLocaleString('en-US', { timeZone: 'America/Detroit', dateStyle: 'medium', timeStyle: 'short' });
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex,nofollow" />
+  <title>Leads and orders | Tech Crafterz admin</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#FAF8FE;color:#1B0F30}
+    header{background:#12091F;color:#fff;padding:20px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    header a{color:#A98BFF}
+    main{padding:24px 32px;display:grid;gap:32px}
+    h2{margin:0 0 12px}
+    .note{background:#FFF4EC;border:1px solid #FFB48A;padding:12px 16px;border-radius:10px}
+    .wrap{overflow:auto;background:#fff;border:1px solid #e7e1f3;border-radius:12px}
+    table{border-collapse:collapse;width:100%;min-width:900px}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eee;vertical-align:top}
+    th{background:#F1ECFC;font-size:13px;color:#5A4A78}
+    td small{color:#6b5b85}
+    .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:#eee}
+    .tag.paid{background:#dcfce7;color:#166534}.tag.awaiting{background:#fef3c7;color:#92400e}
+  </style>
+</head>
+<body>
+  <header><b>Tech Crafterz · Leads and orders</b><span><a href="?export=orders">Download orders CSV</a> · <a href="?export=leads">Download leads CSV</a></span></header>
+  <main>
+    {!storeReady() && <p class="note">Storage isn’t connected yet. In Vercel, open Storage, create a Blob store and connect it to this project. New leads and orders will show here after that.</p>}
+    {error && <p class="note">Couldn’t load saved records: {error}</p>}
+    <section>
+      <h2>Orders ({orders.length})</h2>
+      <div class="wrap"><table>
+        <thead><tr><th>Date</th><th>Status</th><th>Invoice</th><th>Amount</th><th>For</th><th>Customer</th><th>Details</th></tr></thead>
+        <tbody>{orders.map((o) => (
+          <tr>
+            <td>{when(o.at)}</td>
+            <td><span class={`tag ${o.status === 'paid' ? 'paid' : 'awaiting'}`}>{o.status || 'received'}</span></td>
+            <td>{o.invoice || '–'}{o.transactionId && <><br /><small>Txn {o.transactionId}</small></>}</td>
+            <td>{o.amount ? money(o.amount) : o.price || '–'}</td>
+            <td>{o.description || `${o.quantity || ''} ${o.product || ''}`}</td>
+            <td>{o.name}<br /><small>{o.email}<br />{o.phone}</small></td>
+            <td><small>{Object.entries(o.details || {}).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') || o.shipping}</small></td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Leads ({leads.length})</h2>
+      <div class="wrap"><table>
+        <thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Email</th><th>Phone</th><th>Details</th></tr></thead>
+        <tbody>{leads.map((l) => (
+          <tr>
+            <td>{when(l.at)}</td>
+            <td><span class="tag">{l.kind === 'qr' ? 'QR code' : 'Quote'}</span></td>
+            <td>{l.name}</td><td>{l.email}</td><td>{l.phone}</td>
+            <td><small>{l.kind === 'qr' ? `${l.qrType}: ${l.content}` : [l.package, l.services, l.budget, l.message].filter(Boolean).join(' · ')}</small></td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+    </section>
+  </main>
+</body>
+</html>

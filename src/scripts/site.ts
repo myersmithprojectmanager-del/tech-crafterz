@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 // Shared client-side behaviour for every page. Each block checks that its elements exist.
 const root = document.documentElement;
 const rm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -341,4 +342,53 @@ const pkgName = new URLSearchParams(location.search).get('package');
 if (pkgName) {
   $$<HTMLInputElement>('input[name="package"]').forEach((i) => { i.value = pkgName; });
   $$('.pkg-note').forEach((n) => { n.hidden = false; n.textContent = `Package: ${pkgName}`; });
+}
+
+/* live chat placeholder: swap in the real chatbot by setting site.chatUrl or listening for "tc:open-chat" */
+{
+  const chat = $('#chat');
+  const btn = $<HTMLButtonElement>('#chatBtn');
+  const pop = $('#chatPop');
+  if (chat && btn && pop) {
+    const set = (open: boolean) => { pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => {
+      const url = chat.dataset.chatUrl;
+      const evt = new CustomEvent('tc:open-chat', { cancelable: true });
+      if (!window.dispatchEvent(evt)) return; // a chat widget handled it
+      if (url) { window.open(url, '_blank', 'noopener'); return; }
+      set(pop.hidden);
+    });
+    $('#chatX')?.addEventListener('click', () => { set(false); btn.focus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) set(false); });
+  }
+}
+
+/* analytics + cookie consent. Vercel Analytics is cookie-free; Google Analytics waits for consent. */
+inject();
+{
+  const box = $('#consent');
+  const ga = document.body.dataset.ga;
+  const KEY = 'tc-consent';
+  const loadGA = () => {
+    const w = window as any;
+    if (!ga || w.gtag) return;
+    const s = document.createElement('script');
+    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
+    document.head.append(s);
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date()); w.gtag('config', ga);
+  };
+  let choice: string | null = null;
+  try { choice = localStorage.getItem(KEY); } catch {}
+  if (choice === 'yes') loadGA();
+  if (box && !choice && !root.classList.contains('static')) {
+    box.hidden = false;
+    $$('[data-consent]', box).forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.consent!;
+      try { localStorage.setItem(KEY, v); } catch {}
+      box.hidden = true;
+      if (v === 'yes') loadGA();
+    }));
+  }
 }

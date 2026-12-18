@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import Turnstile from './Turnstile.astro';
 interface Props { steps?: boolean; id?: string }
 const { steps = false, id = 'quote' } = Astro.props;
 const svcs = ['Website', 'E-commerce', 'App', 'Logo', 'Branding', 'Animation', 'SEO', 'Social media', 'Hosting'];
@@ -35,7 +36,8 @@ const budgets = ['$500 to $999', '$1,000 to $1,999', '$2,000 to $2,999', '$3,000
     {steps && (
       <>
         <label class="field">Tell us about your business or idea<textarea name="message" rows="4"></textarea></label>
-        <div class="foot"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-primary" data-next>Next <span class="arr">&rarr;</span></button></div>
+        <Turnstile />
+      <div class="foot"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-primary" data-next>Next <span class="arr">&rarr;</span></button></div>
       </>
     )}
   </div>
@@ -49,9 +51,11 @@ const budgets = ['$500 to $999', '$1,000 to $1,999', '$2,000 to $2,999', '$3,000
       </fieldset>
       <label class="check"><input type="checkbox" name="sms_consent" value="yes" /><span>You can text me about my request. Message and data rates may apply. Reply STOP to end or HELP for help.</span></label>
       <label class="check"><input type="checkbox" name="newsletter" value="yes" /><span>Keep me posted with offers and tips. Never spam.</span></label>
+      <Turnstile />
       <div class="foot"><button type="button" class="btn btn-ghost" data-back>Back</button><button class="btn btn-primary mag" type="submit">Get my free quote <span class="arr">&rarr;</span></button></div>
     </div>
   )}
+  {!steps && <Turnstile />}
   {!steps && <div class="foot"><small>No spam. We reply in under 6 hours.</small><button class="btn btn-primary mag" type="submit">Get my free quote <span class="arr">&rarr;</span></button></div>}
   <p class="consent">By sending this form you agree to our <a href="/terms-and-conditions">terms</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </form>

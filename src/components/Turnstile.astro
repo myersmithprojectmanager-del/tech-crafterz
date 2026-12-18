@@ -1,0 +1,5 @@
+---
+// Cloudflare Turnstile spam check. Shows nothing until PUBLIC_TURNSTILE_SITE_KEY is set in Vercel.
+const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+{key && <div class="cf-turnstile ts" data-sitekey={key} data-theme="auto" data-size="flexible" data-appearance="interaction-only"></div>}

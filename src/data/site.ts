@@ -13,8 +13,10 @@ export const site = {
   address: { street: '1098 Ann Arbor Rd', city: 'West Plymouth', region: 'MI', zip: '48170', country: 'US' },
   // TODO: the current site's social links are broken templates. Add the real profile URLs here.
   social: { facebook: '', twitter: '', linkedin: '' },
-  // TODO: set a form endpoint (Formspree, Web3Forms or a Vercel function) to receive quote requests.
-  formEndpoint: '',
+  // Forms post to our own Vercel function, which emails the details (see src/lib/mail.ts).
+  formEndpoint: '/api/form',
+  // Live chat: paste the chatbot's link or embed hook here later. Until then the chat button shows a placeholder.
+  chatUrl: '',
   stats: [
     { value: 5000, label: 'Projects delivered', display: '5k+' },
     { value: 3000, label: 'Clients satisfied', display: '3k+' },

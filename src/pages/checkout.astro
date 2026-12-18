@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Turnstile from '../components/Turnstile.astro';
+import { allPackages, rushPrice } from '../data/shop';
+import { money } from '../data/site';
+
+// Prices shown here are for display. The server re-checks every price before charging.
+const list = allPackages.map((p) => ({ id: p.id, name: p.name, price: p.price, category: p.categoryLabel, features: p.features.slice(0, 6), more: Math.max(0, p.features.length - 6), rush: rushPrice(p), rushNote: p.rush }));
+---
+<Base title="Checkout" description="Pay for your Tech Crafterz package securely with Authorize.net." noindex>
+  <PageHero crumbs={[{ href: '/packages', label: 'Packages' }, { href: '/checkout', label: 'Checkout' }]} eyebrow="Secure checkout" title="You’re one step away" lede="Check your package, tell us who you are and continue to our secure payment page. A project manager contacts you as soon as your payment goes through." compact cta={false}>
+    <span slot="tag">Payments by Authorize.net</span>
+  </PageHero>
+
+  <section class="co">
+    <div class="wrap co-grid">
+      <aside class="co-sum rv" id="coSum" aria-live="polite">
+        <p class="co-empty">Pick a package on the <a class="ul" href="/packages">packages page</a> to check out.</p>
+      </aside>
+
+      <form id="coForm" class="co-form" novalidate>
+        <h2>Your details</h2>
+        <input type="hidden" name="kind" value="package" />
+        <input type="hidden" name="package" />
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="two">
+          <label class="field">Full name<input name="name" required autocomplete="name" /></label>
+          <label class="field">Email<input name="email" type="email" required autocomplete="email" /></label>
+        </div>
+        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+        <label class="field">Tell us about your project (optional)<textarea name="notes" rows="3" placeholder="Business name, what you do, anything we should know"></textarea></label>
+        <label class="check co-rush" hidden><input type="checkbox" name="rush" value="yes" /><span id="coRushTxt"></span></label>
+        <Turnstile />
+        <p class="form-err" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary mag co-pay" disabled>Continue to secure payment <span class="arr">&rarr;</span></button>
+        <p class="co-safe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>You’ll enter your card on Authorize.net’s secure page. We never see or store your card details.</p>
+        <small class="co-fine">By paying you agree to our <a href="/terms-and-conditions">terms and conditions</a>, including our refund policy.</small>
+      </form>
+    </div>
+  </section>
+
+  <script type="application/json" id="coData" set:html={JSON.stringify(list)} />
+  <script>
+    import { startPayment } from '../scripts/pay';
+    type P = { id: string; name: string; price: number; category: string; features: string[]; more: number; rush: number; rushNote: string };
+    const list: P[] = JSON.parse(document.getElementById('coData')!.textContent || '[]');
+    const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    const form = document.getElementById('coForm') as HTMLFormElement;
+    const sum = document.getElementById('coSum')!;
+    const btn = form.querySelector<HTMLButtonElement>('.co-pay')!;
+    const rushBox = form.querySelector<HTMLLabelElement>('.co-rush')!;
+    const rushIn = rushBox.querySelector('input')!;
+    const id = new URLSearchParams(location.search).get('package') || '';
+    const p = list.find((x) => x.id === id);
+    const tick = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+    const total = () => (p ? p.price + (rushIn.checked ? p.rush : 0) : 0);
+    const paint = () => { const t = sum.querySelector('.co-total b'); if (t) t.textContent = money(total()); };
+    if (p) {
+      (form.elements.namedItem('package') as HTMLInputElement).value = p.id;
+      sum.innerHTML = `<small>${p.category}</small><h2>${p.name}</h2><div class="co-price">${money(p.price)}</div>
+        <ul>${p.features.map((f) => `<li>${tick}${f}</li>`).join('')}${p.more ? `<li class="co-more">+ ${p.more} more included</li>` : ''}</ul>
+        <div class="co-total"><span>Total today</span><b>${money(p.price)}</b></div>
+        <a class="ul co-change" href="/packages">Change package</a>`;
+      if (p.rush) { rushBox.hidden = false; document.getElementById('coRushTxt')!.textContent = `Add rush delivery for ${money(p.rush)} (${p.rushNote.replace(/^\$\d+(\.\d+)?\s*(for)?\s*/i, '').toLowerCase()})`; }
+      btn.disabled = false;
+      btn.innerHTML = `Pay ${money(p.price)} securely <span class="arr">&rarr;</span>`;
+    }
+    rushIn.addEventListener('change', () => { paint(); btn.innerHTML = `Pay ${money(total())} securely <span class="arr">&rarr;</span>`; });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = form.querySelector('.form-err')!;
+      const bad = [...form.querySelectorAll<HTMLInputElement>('input[required]')].find((i) => !i.checkValidity());
+      if (bad) { bad.reportValidity(); return; }
+      const label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = 'Opening secure payment…'; err.textContent = '';
+      try { await startPayment(new FormData(form)); }
+      catch (x) { err.textContent = (x as Error).message; btn.disabled = false; btn.innerHTML = label; (window as any).turnstile?.reset?.(); }
+    });
+  </script>
+</Base>

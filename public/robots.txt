@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment/
 
 Sitemap: https://www.techcrafterz.com/sitemap-index.xml
