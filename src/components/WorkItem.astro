@@ -5,9 +5,10 @@ interface Props { w: Work; size?: '' | 'w7' | 'w5'; i?: number }
 const { w, size = '', i = 0 } = Astro.props;
 const isPage = w.cat === 'web' || w.cat === 'ecommerce';
 const isVideo = w.cat === 'video';
+const full = w.full || w.src;
 const alt = `${w.title}: ${w.blurb.toLowerCase()}${w.concept ? ' (concept)' : ''}`;
 ---
-<a class={`work ${size} rv`} data-cat={w.cat} href={w.src} data-full={w.src} data-type={isVideo ? 'video' : 'image'} data-alt={alt} data-tall={isPage ? '1' : undefined} style={`transition-delay:${(i % 3) * 80}ms`}>
+<a class={`work ${size} rv`} data-cat={w.cat} href={full} data-full={full} data-type={isVideo ? 'video' : 'image'} data-alt={alt} data-tall={isPage || w.full ? '1' : undefined} style={`transition-delay:${(i % 3) * 80}ms`}>
   <div class="frame">
     {isPage && <div class="bar"><i></i><i></i><i></i><em>{w.title}</em></div>}
     <div class={`screen ${isPage ? '' : 'flat'}`}>

@@ -7,10 +7,10 @@ import ContactBlock from '../components/ContactBlock.astro';
 import { portfolioCats } from '../data/site';
 import { work, byCat, type Work } from '../data/work';
 // Real client work first, then concepts in a hand-picked order so brands and categories alternate.
-const order = ['forestry', 'counseling', 'magiblooms', 'gxer', 'northline-web', 'kova-logo', 'pulse-app', 'atlas-shop', 'harbor-brand', 'lumen-anim',
-  'ironclad-web', 'fern-logo', 'velour-shop', 'kova-app', 'summit-brand', 'lumen-web', 'pulse-logo', 'atlas-anim', 'kova-brand', 'northline-app',
-  'harbor-web', 'summit-logo', 'kova-shop', 'lumen-brand', 'ironclad-logo', 'kova-anim', 'lumen-app', 'fern-brand', 'northline-logo', 'pulse-brand',
-  'harbor-logo', 'lumen-logo'];
+const order = ['forestry', 'counseling', 'magiblooms', 'gxer', 'pulse-app', 'summit-web', 'kova-logo', 'lumen-anim', 'harbor-app', 'ember-web',
+  'atlas-shop', 'harbor-brand', 'kova-app', 'clearflow-web', 'pulse-anim', 'fern-logo', 'northline-web', 'lumen-app', 'velour-shop', 'kova-anim',
+  'fern-web', 'summit-brand', 'northline-app', 'ironclad-web', 'pulse-logo', 'atlas-anim', 'pulse-web', 'kova-brand', 'lumen-web', 'summit-logo',
+  'kova-shop', 'lumen-brand', 'harbor-web', 'ironclad-logo', 'fern-brand', 'northline-logo', 'pulse-brand', 'harbor-logo', 'lumen-logo'];
 const items: Work[] = [...order.map((id) => work.find((w) => w.id === id)!).filter(Boolean), ...work.filter((w) => !order.includes(w.id))];
 const total = items.length;
 ---

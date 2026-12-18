@@ -60,7 +60,7 @@ form:not(.stepped) .fstep{display:contents}
 .work .meta{min-height:28px}
 
 /* lightbox */
-#lightbox{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;width:100%;overflow:visible;color:#fff}
+#lightbox{border:0;padding:0;margin:auto;background:transparent;max-width:min(1100px,94vw);max-height:92vh;width:100%;overflow:visible;color:#fff}
 #lightbox::backdrop{background:rgba(18,9,31,.86);backdrop-filter:blur(6px)}
 #lightbox[open]{animation:lbIn .5s var(--spring)}
 @keyframes lbIn{from{opacity:0;transform:scale(.94) translateY(20px)}}

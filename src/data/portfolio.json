@@ -67,7 +67,7 @@
   "concept": true,
   "src": "/work/web-roofing.webp",
   "w": 900,
-  "h": 2315
+  "h": 2415
  },
  {
   "id": "harbor-web",
@@ -78,6 +78,56 @@
   "src": "/work/web-realty.webp",
   "w": 900,
   "h": 2190
+ },
+ {
+  "id": "summit-web",
+  "cat": "web",
+  "title": "Summit Legal",
+  "blurb": "Law firm website with case review form",
+  "concept": true,
+  "src": "/work/web-law.webp",
+  "w": 900,
+  "h": 3124
+ },
+ {
+  "id": "ember-web",
+  "cat": "web",
+  "title": "Ember & Oak",
+  "blurb": "Wood-fired restaurant website with reservations",
+  "concept": true,
+  "src": "/work/web-restaurant.webp",
+  "w": 900,
+  "h": 2892
+ },
+ {
+  "id": "clearflow-web",
+  "cat": "web",
+  "title": "Clearflow Heating & Air",
+  "blurb": "HVAC and plumbing company website",
+  "concept": true,
+  "src": "/work/web-hvac.webp",
+  "w": 900,
+  "h": 2974
+ },
+ {
+  "id": "fern-web",
+  "cat": "web",
+  "title": "Fern & Field",
+  "blurb": "Landscape design company website",
+  "concept": true,
+  "src": "/work/web-landscape.webp",
+  "w": 900,
+  "h": 2694
+ },
+ {
+  "id": "pulse-web",
+  "cat": "web",
+  "title": "Pulse Fitness",
+  "blurb": "Boutique gym website with class schedule",
+  "concept": true,
+  "src": "/work/web-gym.webp",
+  "w": 900,
+  "h": 2766
  },
  {
   "id": "kova-shop",
@@ -113,41 +163,56 @@
   "id": "pulse-app",
   "cat": "mobile",
   "title": "Pulse Fitness",
-  "blurb": "Gym classes and workout app",
+  "blurb": "Class booking and workout tracking app",
   "concept": true,
   "src": "/work/app-pulse.webp",
-  "w": 960,
-  "h": 720
+  "w": 1200,
+  "h": 900,
+  "full": "/work/app-pulse-case.webp"
  },
  {
   "id": "kova-app",
   "cat": "mobile",
   "title": "Kova",
-  "blurb": "Order-ahead coffee app",
+  "blurb": "Order-ahead and rewards app",
   "concept": true,
   "src": "/work/app-kova.webp",
-  "w": 960,
-  "h": 720
+  "w": 1200,
+  "h": 900,
+  "full": "/work/app-kova-case.webp"
  },
  {
   "id": "lumen-app",
   "cat": "mobile",
   "title": "Lumen",
-  "blurb": "Analytics companion app",
+  "blurb": "Store analytics app with daily insights",
   "concept": true,
   "src": "/work/app-lumen.webp",
-  "w": 960,
-  "h": 720
+  "w": 1200,
+  "h": 900,
+  "full": "/work/app-lumen-case.webp"
  },
  {
   "id": "northline-app",
   "cat": "mobile",
   "title": "Northline Dental",
-  "blurb": "Patient booking app",
+  "blurb": "Patient booking and treatment app",
   "concept": true,
   "src": "/work/app-northline.webp",
-  "w": 960,
-  "h": 720
+  "w": 1200,
+  "h": 900,
+  "full": "/work/app-northline-case.webp"
+ },
+ {
+  "id": "harbor-app",
+  "cat": "mobile",
+  "title": "Harbor & Pine",
+  "blurb": "Home search, tours and agent chat app",
+  "concept": true,
+  "src": "/work/app-harbor.webp",
+  "full": "/work/app-harbor-case.webp",
+  "w": 1200,
+  "h": 900
  },
  {
   "id": "kova-logo",
@@ -293,12 +358,12 @@
   "id": "kova-anim",
   "cat": "video",
   "title": "Kova",
-  "blurb": "Logo animation",
+  "blurb": "Brand film for social and in-store screens",
   "concept": true,
   "src": "/work/anim-kova.mp4",
   "poster": "/work/anim-kova.webp",
-  "w": 960,
-  "h": 540
+  "w": 1280,
+  "h": 720
  },
  {
   "id": "lumen-anim",
@@ -308,18 +373,29 @@
   "concept": true,
   "src": "/work/anim-lumen.mp4",
   "poster": "/work/anim-lumen.webp",
-  "w": 960,
-  "h": 540
+  "w": 1280,
+  "h": 720
  },
  {
   "id": "atlas-anim",
   "cat": "video",
   "title": "Atlas Outdoor",
-  "blurb": "Social promo animation",
+  "blurb": "Spring launch promo animation",
   "concept": true,
   "src": "/work/anim-atlas.mp4",
   "poster": "/work/anim-atlas.webp",
-  "w": 960,
-  "h": 540
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": "pulse-anim",
+  "cat": "video",
+  "title": "Pulse Fitness",
+  "blurb": "App launch promo video",
+  "concept": true,
+  "src": "/work/anim-pulse.mp4",
+  "poster": "/work/anim-pulse.webp",
+  "w": 1280,
+  "h": 720
  }
 ]
