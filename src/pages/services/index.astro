@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
+import Icon from '../../components/Icon.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { icons } from '../../data/icons';
+import { services } from '../../data/site';
+---
+<Base title="Our Services: Web, App, Logo, Animation, E-commerce and Marketing" description="Everything Tech Crafterz offers: website design, app development, logo design, 2D and 3D animation, e-commerce, digital marketing, social media and hosting.">
+  <PageHero crumbs={[{ href: '/services', label: 'Services' }]} title="Everything your brand needs, under one roof" lede="From high-end development to top-notch marketing, we are the professionals to take your ideas forward. Pick a service to see what's included and what it costs." compact />
+  <section class="pt0">
+    <div class="wrap svc-list">
+      {services.map((s) => (
+        <a class="svc-row spot rv" href={`/services/${s.slug}`}>
+          <div>
+            <h2>{s.name}</h2>
+            <p>{s.short}</p>
+            <span class="more">Explore {s.name.toLowerCase()} <Icon d={icons.arrow} size={16} stroke={2} /></span>
+          </div>
+          <ServiceArt name={s.art} />
+        </a>
+      ))}
+    </div>
+  </section>
+  <ProcessSteps />
+  <ContactBlock />
+</Base>

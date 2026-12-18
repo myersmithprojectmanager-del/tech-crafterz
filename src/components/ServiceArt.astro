@@ -1,0 +1,7 @@
+---
+import art from '../data/art.json';
+interface Props { name: string; class?: string }
+const { name, class: cls = '' } = Astro.props;
+const svg = (art as Record<string, string>)[name] ?? art.web;
+---
+<div class={`art ${cls}`} set:html={svg} />

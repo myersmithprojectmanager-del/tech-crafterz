@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { icons } from '../data/icons';
+import { money } from '../data/site';
+interface Props { pkg: { name: string; price: number; desc: string; features: string[]; rush: string }; pop?: boolean; show?: number }
+const { pkg, pop = false, show = 7 } = Astro.props;
+const first = pkg.features.slice(0, show);
+const rest = pkg.features.slice(show);
+---
+<article class={`plan spot rv ${pop ? 'pop' : ''}`}>
+  {pop && <span class="badge">Most chosen</span>}
+  <h3>{pkg.name}</h3>
+  <div class="price">{money(pkg.price)}</div>
+  {pkg.desc && <p>{pkg.desc}</p>}
+  <ul>{first.map((f) => <li><Icon d={icons.check} size={16} stroke={2.4} />{f}</li>)}</ul>
+  {rest.length > 0 && (
+    <details class="anim more-feats">
+      <summary><span>Show all {pkg.features.length} features</span><Icon d={icons.chev} size={16} /></summary>
+      <div class="ans"><ul>{rest.map((f) => <li><Icon d={icons.check} size={16} stroke={2.4} />{f}</li>)}</ul></div>
+    </details>
+  )}
+  {pkg.rush && <p class="rush"><Icon d={icons.bolt} size={16} />{pkg.rush}</p>}
+  <a class={`btn ${pop ? 'btn-primary' : 'btn-ghost'}`} href={`/contact?package=${encodeURIComponent(pkg.name)}`}>Get started</a>
+</article>

@@ -1,0 +1,16 @@
+---
+import { process } from '../data/site';
+interface Props { heading?: string; lede?: string }
+const { heading = 'Creative and thoughtful execution', lede = 'Five steps from first plan to finished work. You approve every stage.' } = Astro.props;
+---
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="words">{heading}</h2>
+      <p class="lede">{lede}</p>
+    </div>
+    <ol class="steps" id="steps">
+      {process.map((s) => <li class="step"><h3>{s.title}</h3><p>{s.body}</p></li>)}
+    </ol>
+  </div>
+</section>

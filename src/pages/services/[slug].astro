@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
+import LogoMark from '../../components/LogoMark.astro';
+import Icon from '../../components/Icon.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import WorkItem from '../../components/WorkItem.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import Guarantees from '../../components/Guarantees.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import Faq from '../../components/Faq.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { icons } from '../../data/icons';
+import { services, reviews, site, money, type Service } from '../../data/site';
+import packages from '../../data/packages.json';
+import pf from '../../data/portfolio.json';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+
+const pkgCats = s.packages.map((k) => packages.find((c) => c.key === k)!).filter(Boolean);
+const mainCat = pkgCats[0];
+const shown = mainCat ? mainCat.items.slice(0, 3) : [];
+const fromPrice = mainCat ? Math.min(...mainCat.items.map((i) => i.price)) : 0;
+
+type Item = { cat: string; src: string; poster?: string };
+const work: Item[] = s.portfolio.flatMap((c) =>
+  ((pf as Record<string, { src: string; poster?: string }[]>)[c] || []).slice(0, 6 / s.portfolio.length).map((x) => ({ cat: c, ...x })),
+);
+const catLabel: Record<string, string> = { web: 'Website', ecommerce: 'E-commerce', logo: 'Logo', branding: 'Branding', mobile: 'Mobile app', video: 'Animation' };
+
+const tagMatch: Record<string, string> = { 'website-design': 'Website', 'logo-design': 'Logo design', 'digital-marketing': 'Digital marketing' };
+const rel = reviews.filter((r) => r.tag === tagMatch[s.slug]);
+const revs = (rel.length >= 2 ? rel : reviews).slice(0, 3);
+const others = services.filter((x) => x.slug !== s.slug).slice(0, 4);
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  description: s.body,
+  serviceType: s.name,
+  provider: { '@id': `${site.url}/#org` },
+  areaServed: 'Worldwide',
+  ...(mainCat ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: fromPrice, highPrice: Math.max(...mainCat.items.map((i) => i.price)), offerCount: mainCat.items.length } } : {}),
+}];
+---
+<Base title={`${s.title}${fromPrice ? ` from ${money(fromPrice)}` : ''}`} description={s.seo} schema={schema}>
+  <PageHero crumbs={[{ href: '/services', label: 'Services' }, { href: `/services/${s.slug}`, label: s.name }]} eyebrow={s.title} title={s.heading} lede={s.short}>
+    <span slot="tag">{fromPrice ? `Packages from ${money(fromPrice)}` : 'Free consultation'}</span>
+    <div class="ph-art">
+      <LogoMark class="ph-ring" />
+      <ServiceArt name={s.art} class="in" />
+      <div class="chip c1"><span class="dotlive"></span><div><strong>Reply in 6 hours</strong>Free quote</div></div>
+      <div class="chip c2"><div><strong>5k+</strong>projects delivered</div></div>
+    </div>
+  </PageHero>
+
+  <section class="pt0">
+    <div class="wrap intro-split">
+      <div>
+        <h2 class="words">Why Tech Crafterz</h2>
+        <p class="big-p" style="margin-top:24px">{s.body}</p>
+      </div>
+      <ul class="feat-grid reveal-once">
+        {s.features.map((f, n) => <li class="feat" style={`--n:${n}`}><span class="tick"><Icon d={icons.check} size={16} stroke={2.6} /></span>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {s.extra?.map((x) => (
+    <section class="extra">
+      <div class="wrap intro-split">
+        <div>
+          <h2 class="words">{x.heading}</h2>
+          <p class="big-p" style="margin-top:24px">{x.body}</p>
+        </div>
+        <ul class="feat-grid reveal-once">
+          {x.features.map((f, n) => <li class="feat" style={`--n:${n}`}><span class="tick"><Icon d={icons.check} size={16} stroke={2.6} /></span>{f}</li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  {work.length > 0 && (
+    <section class="portfolio">
+      <div class="wrap">
+        <div class="sec-head"><div><h2 class="words">Recent work</h2><p class="lede" style="margin-top:16px">Over 1000 clients worldwide. Click any project to view it full size.</p></div><a class="btn btn-ghost" href="/portfolio">See the full portfolio</a></div>
+        <div class="pf-grid">
+          {work.map((w, i) => <WorkItem cat={w.cat} src={w.src} poster={w.poster} alt={`${catLabel[w.cat]} project by Tech Crafterz`} tags={[catLabel[w.cat]]} i={i} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {mainCat && (
+    <section id="packages">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="words">{`${s.name} packages`}</h2><p class="lede">Starting prices with everything listed up front. Need something else? We'll quote it for free.</p></div>
+        <div class="pkg-grid">
+          {shown.map((p, i) => <PackageCard pkg={p} pop={i === 1} />)}
+        </div>
+        <div class="pkg-cta rv">
+          <p>{mainCat.items.length > 3 ? `${mainCat.items.length - 3} more ${mainCat.label.toLowerCase()} packages, up to ${money(Math.max(...mainCat.items.map((i) => i.price)))}.` : 'Compare every package we offer.'}</p>
+          <a class="btn btn-primary" href={`/packages#${mainCat.key}`}>Compare all packages <span class="arr">&rarr;</span></a>
+        </div>
+        <Guarantees />
+      </div>
+    </section>
+  )}
+
+  <ProcessSteps heading="How your project runs" />
+
+  <section class="pt0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="words">What clients say</h2><a class="btn btn-ghost" href="/reviews">Read all reviews</a></div>
+      <div class="rev-grid">{revs.map((r) => <ReviewCard r={r} />)}</div>
+    </div>
+  </section>
+
+  <Faq />
+
+  <section class="pt0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="words">More services</h2></div>
+      <div class="related">
+        {others.map((o) => (
+          <a href={`/services/${o.slug}`} class="rv"><span class="ico"><Icon d={o.icon} /></span><b>{o.name}</b><small>{o.menu}</small></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock heading={`Let's talk about your ${s.name.toLowerCase()} project.`} />
+  {work.length > 0 && <Lightbox />}
+</Base>

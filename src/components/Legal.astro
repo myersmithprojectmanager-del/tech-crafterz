@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { site } from '../data/site';
+type Block = { h: string; p: string[]; list?: string[]; after?: string[] };
+interface Props { title: string; description: string; blocks: Block[]; slug: string }
+const { title, description, blocks, slug } = Astro.props;
+const id = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const linkify = (t: string) => t
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\(734\) 415-6924/g, `<a href="tel:${site.phone.tel}">(734) 415-6924</a>`)
+  .replace(/info@techcrafterz\.com/g, `<a href="mailto:${site.email}">${site.email}</a>`);
+---
+<Base title={title} description={description}>
+  <PageHero crumbs={[{ href: `/${slug}`, label: title }]} title={title} compact cta={false} />
+  <section class="pt0">
+    <div class="wrap legal-wrap">
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        {blocks.map((b) => <a href={`#${id(b.h)}`}>{b.h}</a>)}
+      </nav>
+      <div class="prose">
+        {blocks.map((b) => (
+          <section id={id(b.h)}>
+            <h2>{b.h}</h2>
+            {b.p.map((p) => <p set:html={linkify(p)} />)}
+            {b.list && <ul>{b.list.map((l) => <li set:html={linkify(l)} />)}</ul>}
+            {b.after?.map((p) => <p set:html={linkify(p)} />)}
+          </section>
+        ))}
+        <p class="updated">Questions? Call <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

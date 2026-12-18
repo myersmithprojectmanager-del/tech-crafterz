@@ -1,0 +1,95 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services.php",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/website.php",
+      "destination": "/services/website-design",
+      "permanent": true
+    },
+    {
+      "source": "/application.php",
+      "destination": "/services/app-development",
+      "permanent": true
+    },
+    {
+      "source": "/logo.php",
+      "destination": "/services/logo-design",
+      "permanent": true
+    },
+    {
+      "source": "/animation.php",
+      "destination": "/services/animation",
+      "permanent": true
+    },
+    {
+      "source": "/e-commerce.php",
+      "destination": "/services/e-commerce",
+      "permanent": true
+    },
+    {
+      "source": "/digital-marketing.php",
+      "destination": "/services/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/smm.php",
+      "destination": "/services/social-media-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/hosting.php",
+      "destination": "/services/hosting",
+      "permanent": true
+    },
+    {
+      "source": "/packages.php",
+      "destination": "/packages",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio.php",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/reviews.php",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions.php",
+      "destination": "/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.php",
+      "destination": "/privacy-policy",
+      "permanent": true
+    }
+  ]
+}

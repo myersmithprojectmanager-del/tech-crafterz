@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PackageCard from '../components/PackageCard.astro';
+import Guarantees from '../components/Guarantees.astro';
+import Faq from '../components/Faq.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { site, money } from '../data/site';
+import packages from '../data/packages.json';
+const popIndex: Record<string, number> = { logo: 1, website: 2, ecommerce: 1, custom: 0, collateral: 1, video: 1, seo: 1, hosting: 1, smm: 1 };
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Tech Crafterz packages',
+  itemListElement: packages.map((c) => ({
+    '@type': 'OfferCatalog',
+    name: c.label,
+    itemListElement: c.items.map((p) => ({ '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'USD', seller: { '@id': `${site.url}/#org` } })),
+  })),
+}];
+---
+<Base title="Packages and Pricing: Logos from $35, Websites from $350" description="Compare every Tech Crafterz package: logo design, websites, e-commerce, custom portals, branding collateral, video, SEO, hosting and social media. Clear prices with every feature listed." schema={schema}>
+  <PageHero crumbs={[{ href: '/packages', label: 'Packages' }]} eyebrow="Affordable" title="Select a package that fits your goals" lede="Affordable, customized service with every feature listed up front. All packages come with our satisfaction and unique design guarantees." compact cta={false}>
+    <span slot="tag">Customized service</span>
+  </PageHero>
+  <section class="pt0">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Package categories" data-hash>
+        <span class="tab-ind" aria-hidden="true"></span>
+        {packages.map((c, i) => (
+          <button type="button" role="tab" id={`tab-${c.key}`} data-key={c.key} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.label}</button>
+        ))}
+      </div>
+      {packages.map((c, i) => (
+        <div role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i !== 0} tabindex="0">
+          <div class="pkg-grid">
+            {c.items.map((p, j) => <PackageCard pkg={p} pop={j === popIndex[c.key]} />)}
+          </div>
+        </div>
+      ))}
+      <div class="pkg-cta rv">
+        <p>Need something that isn't listed? We'll build a custom package around your goals, free of charge.</p>
+        <a class="btn btn-primary" href="/contact">Request a custom quote <span class="arr">&rarr;</span></a>
+      </div>
+      <Guarantees />
+      <p class="updated">* Money back guarantee terms apply. See our <a class="ul" href="/terms-and-conditions">terms and conditions</a>. Prices in USD.</p>
+    </div>
+  </section>
+  <Faq />
+  <ContactBlock />
+</Base>

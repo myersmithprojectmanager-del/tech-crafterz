@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import WorkItem from '../components/WorkItem.astro';
+import Lightbox from '../components/Lightbox.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { portfolioCats } from '../data/site';
+import pf from '../data/portfolio.json';
+const data = pf as Record<string, { src: string; poster?: string }[]>;
+const label = Object.fromEntries(portfolioCats.map((c) => [c.key, c.label]));
+// interleave categories so "All" shows a varied mix
+const max = Math.max(...portfolioCats.map((c) => data[c.key].length));
+const items: { cat: string; src: string; poster?: string }[] = [];
+for (let i = 0; i < max; i++) for (const c of portfolioCats) if (data[c.key][i]) items.push({ cat: c.key, ...data[c.key][i] });
+const total = items.length;
+---
+<Base title="Portfolio: Websites, Logos, Apps, E-commerce and Animation" description={`Browse ${total} projects by Tech Crafterz: custom websites, e-commerce stores, logos, branding, mobile apps and animated videos for startups and established businesses.`}>
+  <PageHero crumbs={[{ href: '/portfolio', label: 'Portfolio' }]} eyebrow="Indulge in perfection" title="Check out some of our work" lede="Our portfolio highlights our drive to succeed by providing unmatched quality for established businesses and startups worldwide." compact cta={false}>
+    <span slot="tag">{total} projects</span>
+  </PageHero>
+  <section class="pt0">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter projects" data-filter="pf" style="margin-bottom:40px">
+        <button type="button" aria-pressed="true" data-f="all">All</button>
+        {portfolioCats.map((c) => <button type="button" aria-pressed="false" data-f={c.key}>{c.label} <span class="ph-count">{data[c.key].length}</span></button>)}
+      </div>
+      <div class="pf-grid" id="pf">
+        {items.map((w, i) => <WorkItem cat={w.cat} src={w.src} poster={w.poster} alt={`${label[w.cat]} project by Tech Crafterz`} tags={[label[w.cat]]} i={i} />)}
+      </div>
+    </div>
+  </section>
+  <ContactBlock heading="Like what you see? Let's work together." />
+  <Lightbox />
+</Base>

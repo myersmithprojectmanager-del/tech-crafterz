@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { reviews, site } from '../data/site';
+---
+<Base title="Client Reviews" description="Read what Tech Crafterz clients say about our websites, logos, apps and digital marketing. 3k+ satisfied clients and 90% come back.">
+  <PageHero crumbs={[{ href: '/reviews', label: 'Reviews' }]} eyebrow="Reviewed" title="Our clients reflect our passion" lede="Take a look at our successful clientele. Their words reflect our dedication to delivering unparalleled quality." compact cta={false}>
+    <span slot="tag">5-star client reviews</span>
+  </PageHero>
+  <section class="pt0">
+    <div class="wrap">
+      <div class="rev-hero-stats rv" style="margin-bottom:48px">
+        <div><strong data-count="3000" data-suffix="+">3k+</strong><span>Satisfied clients</span></div>
+        <div><strong data-count="90" data-suffix="%">90%</strong><span>Returning customers</span></div>
+        <div><strong data-count="5000" data-suffix="+">5k+</strong><span>Projects delivered</span></div>
+      </div>
+      <div class="rev-grid">{reviews.map((r) => <ReviewCard r={r} />)}</div>
+      <div class="trust-band rv" style="margin-top:32px">
+        <div><h2 style="font-size:clamp(26px,3vw,36px)">Worked with us before?</h2><p style="margin-top:8px">Share your experience by leaving a review.</p></div>
+        <a class="btn btn-ghost" href={`mailto:${site.email}?subject=My%20review%20of%20Tech%20Crafterz`}>Leave a review</a>
+      </div>
+    </div>
+  </section>
+  <ContactBlock heading="Ready to be our next success story?" />
+</Base>

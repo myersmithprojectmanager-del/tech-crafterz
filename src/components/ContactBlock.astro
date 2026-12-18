@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import LogoMark from './LogoMark.astro';
+import QuoteForm from './QuoteForm.astro';
+import { icons } from '../data/icons';
+import { site } from '../data/site';
+interface Props { heading?: string }
+const { heading = 'Confused? Reach out to us today.' } = Astro.props;
+---
+<section id="contact" class="pt0">
+  <div class="wrap">
+    <div class="contact">
+      <LogoMark class="bg-mark" />
+      <div style="position:relative">
+        <h2 class="words">{heading}</h2>
+        <p class="lede" style="margin-top:20px">Fill out the form or call us right away. Request a free quote and we'll get back to you in under 6 hours.</p>
+        <ol class="next"><li>Tell us about your business or idea</li><li>Our experts conduct a case study</li><li>We make your vision a reality</li></ol>
+        <div class="lines">
+          <a href={`tel:${site.phone.tel}`}><Icon d={icons.phone} />Toll free {site.phone.display}</a>
+          <a href={`tel:${site.sales.tel}`}><Icon d={icons.phone} />Sales {site.sales.display}</a>
+          <a href={`mailto:${site.email}`}><Icon d={icons.mail} />{site.email}</a>
+          <span><Icon d={icons.pin} />{site.address.street}, {site.address.city}, {site.address.region} {site.address.zip}</span>
+        </div>
+      </div>
+      <QuoteForm />
+    </div>
+  </div>
+</section>

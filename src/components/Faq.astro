@@ -1,0 +1,23 @@
+---
+import { faqs as allFaqs, site } from '../data/site';
+interface Props { items?: { q: string; a: string }[]; heading?: string }
+const { items = allFaqs, heading = 'Questions, answered' } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<section class="pt0">
+  <div class="wrap faq-wrap">
+    <div>
+      <h2 class="words">{heading}</h2>
+      <p class="lede" style="margin-top:20px">Still unsure? Tap to call <a class="ul" href={`tel:${site.phone.tel}`}>{site.phone.display}</a> and talk to a real person, 24/7.</p>
+    </div>
+    <div class="accordion">
+      {items.map((f, i) => (
+        <details class="anim" open={i === 0}>
+          <summary>{f.q}<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" /></svg></span></summary>
+          <div class="ans"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

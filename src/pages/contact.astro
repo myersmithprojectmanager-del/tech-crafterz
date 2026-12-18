@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import Guarantees from '../components/Guarantees.astro';
+import { icons } from '../data/icons';
+import { site } from '../data/site';
+const cards = [
+  { href: `tel:${site.phone.tel}`, ico: icons.phone, small: 'Toll free, 24/7', b: site.phone.display },
+  { href: `tel:${site.sales.tel}`, ico: icons.phone, small: 'Sales', b: site.sales.display },
+  { href: `mailto:${site.email}`, ico: icons.mail, small: 'Email', b: site.email },
+  { href: site.whatsapp, ico: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>', small: 'WhatsApp', b: 'Chat with us now' },
+  { href: '', ico: icons.pin, small: 'Office', b: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.zip}` },
+];
+---
+<Base title="Contact Us and Get a Free Quote" description="Request a free quote from Tech Crafterz and hear back in under 6 hours. Call (734) 415-6924, email info@techcrafterz.com or visit us in West Plymouth, MI.">
+  <PageHero crumbs={[{ href: '/contact', label: 'Contact' }]} eyebrow="Free quote" title="Let's get moving on your request" lede="Tell us a little about your project and we'll get back to you in under 6 hours. If you'd rather not use the form, that's cool with us. Give us a call any time." compact cta={false}>
+    <span slot="tag">Reply in under 6 hours</span>
+  </PageHero>
+  <section class="pt0">
+    <div class="wrap contact-page">
+      <div class="c-cards">
+        {cards.map((c) => c.href
+          ? <a class="c-card rv" href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener"><span class="ico"><Icon d={c.ico} /></span><span><small>{c.small}</small><b>{c.b}</b></span></a>
+          : <div class="c-card rv"><span class="ico"><Icon d={c.ico} /></span><span><small>{c.small}</small><b>{c.b}</b></span></div>)}
+        <ol class="next contact-next"><li>Tell us about your business or idea</li><li>Our experts conduct a case study</li><li>We make your vision a reality</li></ol>
+      </div>
+      <QuoteForm steps id="contact-form" />
+    </div>
+  </section>
+  <section class="pt0"><div class="wrap"><Guarantees /></div></section>
+</Base>

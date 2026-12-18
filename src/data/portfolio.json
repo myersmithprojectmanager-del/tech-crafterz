@@ -1,0 +1,268 @@
+{
+ "web": [
+  {
+   "src": "/portfolio/web/1.webp",
+   "w": 900,
+   "h": 3168
+  },
+  {
+   "src": "/portfolio/web/2.webp",
+   "w": 900,
+   "h": 3359
+  },
+  {
+   "src": "/portfolio/web/3.webp",
+   "w": 900,
+   "h": 3600
+  },
+  {
+   "src": "/portfolio/web/4.webp",
+   "w": 900,
+   "h": 2932
+  },
+  {
+   "src": "/portfolio/web/5.webp",
+   "w": 900,
+   "h": 2295
+  },
+  {
+   "src": "/portfolio/web/6.webp",
+   "w": 900,
+   "h": 2819
+  },
+  {
+   "src": "/portfolio/web/7.webp",
+   "w": 900,
+   "h": 3360
+  },
+  {
+   "src": "/portfolio/web/8.webp",
+   "w": 900,
+   "h": 2849
+  },
+  {
+   "src": "/portfolio/web/9.webp",
+   "w": 900,
+   "h": 2769
+  },
+  {
+   "src": "/portfolio/web/10.webp",
+   "w": 900,
+   "h": 2662
+  },
+  {
+   "src": "/portfolio/web/11.webp",
+   "w": 900,
+   "h": 3600
+  },
+  {
+   "src": "/portfolio/web/12.webp",
+   "w": 900,
+   "h": 3600
+  }
+ ],
+ "ecommerce": [
+  {
+   "src": "/portfolio/ecommerce/1.webp",
+   "w": 900,
+   "h": 3600
+  },
+  {
+   "src": "/portfolio/ecommerce/2.webp",
+   "w": 900,
+   "h": 3290
+  },
+  {
+   "src": "/portfolio/ecommerce/3.webp",
+   "w": 900,
+   "h": 3600
+  },
+  {
+   "src": "/portfolio/ecommerce/4.webp",
+   "w": 900,
+   "h": 3600
+  },
+  {
+   "src": "/portfolio/ecommerce/5.webp",
+   "w": 900,
+   "h": 2247
+  },
+  {
+   "src": "/portfolio/ecommerce/6.webp",
+   "w": 900,
+   "h": 3361
+  },
+  {
+   "src": "/portfolio/ecommerce/7.webp",
+   "w": 900,
+   "h": 3567
+  },
+  {
+   "src": "/portfolio/ecommerce/8.webp",
+   "w": 640,
+   "h": 2475
+  },
+  {
+   "src": "/portfolio/ecommerce/9.webp",
+   "w": 900,
+   "h": 3600
+  },
+  {
+   "src": "/portfolio/ecommerce/10.webp",
+   "w": 900,
+   "h": 3434
+  },
+  {
+   "src": "/portfolio/ecommerce/11.webp",
+   "w": 900,
+   "h": 3394
+  },
+  {
+   "src": "/portfolio/ecommerce/12.webp",
+   "w": 900,
+   "h": 3205
+  }
+ ],
+ "logo": [
+  {
+   "src": "/portfolio/logo/1.webp",
+   "w": 1200,
+   "h": 724
+  },
+  {
+   "src": "/portfolio/logo/2.webp",
+   "w": 1200,
+   "h": 798
+  },
+  {
+   "src": "/portfolio/logo/3.webp",
+   "w": 1200,
+   "h": 804
+  },
+  {
+   "src": "/portfolio/logo/4.webp",
+   "w": 1200,
+   "h": 807
+  },
+  {
+   "src": "/portfolio/logo/5.webp",
+   "w": 1200,
+   "h": 681
+  },
+  {
+   "src": "/portfolio/logo/6.webp",
+   "w": 766,
+   "h": 598
+  },
+  {
+   "src": "/portfolio/logo/7.webp",
+   "w": 1200,
+   "h": 743
+  },
+  {
+   "src": "/portfolio/logo/8.webp",
+   "w": 1200,
+   "h": 681
+  }
+ ],
+ "branding": [
+  {
+   "src": "/portfolio/branding/1.webp",
+   "w": 1080,
+   "h": 1080
+  },
+  {
+   "src": "/portfolio/branding/2.webp",
+   "w": 1200,
+   "h": 1200
+  },
+  {
+   "src": "/portfolio/branding/3.webp",
+   "w": 1200,
+   "h": 776
+  },
+  {
+   "src": "/portfolio/branding/4.webp",
+   "w": 1200,
+   "h": 775
+  },
+  {
+   "src": "/portfolio/branding/5.webp",
+   "w": 1200,
+   "h": 884
+  },
+  {
+   "src": "/portfolio/branding/6.webp",
+   "w": 1200,
+   "h": 900
+  },
+  {
+   "src": "/portfolio/branding/7.webp",
+   "w": 1200,
+   "h": 880
+  },
+  {
+   "src": "/portfolio/branding/8.webp",
+   "w": 1200,
+   "h": 800
+  }
+ ],
+ "mobile": [
+  {
+   "src": "/portfolio/mobile/1.webp",
+   "w": 1200,
+   "h": 900
+  },
+  {
+   "src": "/portfolio/mobile/2.webp",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "src": "/portfolio/mobile/3.webp",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "src": "/portfolio/mobile/4.webp",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "src": "/portfolio/mobile/5.webp",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "src": "/portfolio/mobile/6.webp",
+   "w": 1000,
+   "h": 750
+  }
+ ],
+ "video": [
+  {
+   "src": "/portfolio/video/1.mp4",
+   "poster": "/portfolio/video/1.webp"
+  },
+  {
+   "src": "/portfolio/video/2.mp4",
+   "poster": "/portfolio/video/2.webp"
+  },
+  {
+   "src": "/portfolio/video/3.mp4",
+   "poster": "/portfolio/video/3.webp"
+  },
+  {
+   "src": "/portfolio/video/4.mp4",
+   "poster": "/portfolio/video/4.webp"
+  },
+  {
+   "src": "/portfolio/video/5.mp4",
+   "poster": "/portfolio/video/5.webp"
+  },
+  {
+   "src": "/portfolio/video/6.mp4",
+   "poster": "/portfolio/video/6.webp"
+  }
+ ]
+}

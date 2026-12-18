@@ -1,0 +1,43 @@
+---
+import LogoMark from './LogoMark.astro';
+import { services, site } from '../data/site';
+const social = [
+  { key: 'facebook', label: 'Facebook', d: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/>' },
+  { key: 'twitter', label: 'X (Twitter)', d: '<path d="M4 4h4.5l4 5.6L17 4h3l-6 7.3L21 20h-4.5l-4.3-6L7 20H4l6.8-8.2z"/>' },
+  { key: 'linkedin', label: 'LinkedIn', d: '<path d="M5 9h3v11H5zM6.5 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20h-3z"/>' },
+] as const;
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <div class="big-word" aria-hidden="true">Tech Crafterz</div>
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="/" aria-label="Tech Crafterz home"><LogoMark /><span class="wordmark">Tech<br />Crafterz</span></a>
+        <p class="f-about">Crafting solutions for creative progress with excellence and skill.</p>
+        <address class="f-contact">
+          <a class="ul" href={`tel:${site.phone.tel}`}>Toll free {site.phone.display}</a>
+          <a class="ul" href={`tel:${site.sales.tel}`}>Sales {site.sales.display}</a>
+          <a class="ul" href={`mailto:${site.email}`}>{site.email}</a>
+          <span>{site.address.street}, {site.address.city}, {site.address.region} {site.address.zip}</span>
+        </address>
+        <div class="social">
+          {social.map((s) => (
+            <a href={site.social[s.key] || '#'} aria-label={s.label} rel="noopener" target={site.social[s.key] ? '_blank' : undefined}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={s.d} />
+            </a>
+          ))}
+          <a href={`mailto:${site.email}`} aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></a>
+        </div>
+      </div>
+      <div><h4>Services</h4><ul>{services.slice(0, 5).map((s) => <li><a class="ul" href={`/services/${s.slug}`}>{s.name}</a></li>)}</ul></div>
+      <div><h4>Grow</h4><ul>{services.slice(5).map((s) => <li><a class="ul" href={`/services/${s.slug}`}>{s.name}</a></li>)}<li><a class="ul" href="/packages">Packages</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a class="ul" href="/portfolio">Portfolio</a></li><li><a class="ul" href="/reviews">Reviews</a></li><li><a class="ul" href="/contact">Contact us</a></li><li><a class="ul" href={site.whatsapp} rel="noopener" target="_blank">WhatsApp us</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© {year} {site.legalName}</span><div><a class="ul" href="/terms-and-conditions">Terms and conditions</a><a class="ul" href="/privacy-policy">Privacy policy</a></div></div>
+  </div>
+</footer>
+
+<a class="wa" href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp us at 734 415 6924"><span>WhatsApp us now</span>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2z" /></svg>
+</a>

@@ -1,0 +1,10 @@
+---
+import { diamonds, glyph } from '../data/logo';
+interface Props { class?: string; halo?: boolean }
+const { class: cls = '', halo = false } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 80 80" aria-hidden="true">
+  {halo && <circle class="halo" cx="40" cy="40" r="39" stroke-width=".3" />}
+  <g class="ring" set:html={diamonds} />
+  <g class="glyph" set:html={glyph} />
+</svg>

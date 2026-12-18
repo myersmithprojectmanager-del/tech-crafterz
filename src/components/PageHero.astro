@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { icons } from '../data/icons';
+interface Props { crumbs?: { href: string; label: string }[]; eyebrow?: string; title: string; lede?: string; cta?: boolean; compact?: boolean }
+const { crumbs = [], eyebrow, title, lede, cta = true, compact = false } = Astro.props;
+const words = title.split(' ');
+const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ href: '/', label: 'Home' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: `https://www.techcrafterz.com${c.href === '/' ? '' : c.href}` })) };
+---
+<section class={`page-hero ${compact ? 'compact' : ''}`}>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap ph-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {crumbs.map((c, i) => (<><Icon d={icons.chev} size={14} />{i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</>))}
+      </nav>
+      {eyebrow && <span class="hero-tag"><b>{eyebrow}</b><slot name="tag" /></span>}
+      <h1>{words.map((w, i) => <span class="line inl"><span style={`animation-delay:${i * 0.06}s`}>{w}</span></span>)}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      {cta && (
+        <div class="hero-ctas">
+          <a class="btn btn-primary mag" href="/contact">Get a free quote <span class="arr">&rarr;</span></a>
+          <a class="btn btn-ghost" href="/packages">View packages</a>
+        </div>
+      )}
+    </div>
+    <div class="ph-visual"><slot /></div>
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

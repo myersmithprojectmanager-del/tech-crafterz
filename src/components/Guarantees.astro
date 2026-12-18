@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { guaranteeIcons } from '../data/icons';
+---
+<div class="guarantees">
+  {site.guarantees.map((g, i) => <div class="g rv"><Icon d={guaranteeIcons[i]} size={24} />{g}</div>)}
+</div>

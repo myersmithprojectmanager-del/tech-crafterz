@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoMark from '../components/LogoMark.astro';
+import ServiceArt from '../components/ServiceArt.astro';
+import WorkItem from '../components/WorkItem.astro';
+import Lightbox from '../components/Lightbox.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Guarantees from '../components/Guarantees.astro';
+import Faq from '../components/Faq.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Icon from '../components/Icon.astro';
+import { icons } from '../data/icons';
+import { site, services, reviews, money } from '../data/site';
+import packages from '../data/packages.json';
+import pf from '../data/portfolio.json';
+
+const svc = Object.fromEntries(services.map((s) => [s.slug, s]));
+const cat = (k: string) => packages.find((c) => c.key === k)!;
+const featured = [
+  { label: 'Logo design', from: cat('logo').items[0], desc: 'Unique marks for new and growing brands.', feats: ['3 to unlimited logo concepts', 'Revisions on every package', 'All file formats on most plans', '24-hour rush delivery for $25'], key: 'logo' },
+  { label: 'Websites', from: cat('website').items[0], desc: 'Custom sites, from 3-page starters to 20-page builds.', feats: ['3 to 20 page websites', 'Contact and lead forms', 'CMS and mobile responsive options', 'Complete deployment'], key: 'website', pop: true },
+  { label: 'E-commerce', from: cat('ecommerce').items[0], desc: 'Online stores that are easy to manage.', feats: ['Up to 1000 products', 'Shopping cart and payments', 'Content management system', 'Dedicated designer and developer'], key: 'ecommerce' },
+];
+const marquee = ['Website design', 'App development', 'E-commerce', 'Logo design', 'Branding', 'Video animation', 'Digital marketing', 'SMM', 'Hosting'];
+const lead = reviews[0];
+const rest = reviews.slice(1, 4);
+---
+<Base title="Tech Crafterz | Custom Website, App, Logo Design and Digital Marketing Agency" description="Tech Crafterz builds custom websites, apps, logos, animation and e-commerce stores, and grows brands with digital marketing. 5k+ projects delivered. Get a free quote in under 6 hours.">
+  <section class="hero">
+    <canvas id="grid" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-tag"><b>Free quote</b> We reply in under 6 hours</span>
+          <h1><span class="line"><span>Exclusively</span></span><span class="line"><span>customized</span></span><span class="line"><span>design services.</span></span></h1>
+          <p class="lede">{site.intro}</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary mag" href="/contact">Get a free quote <span class="arr">&rarr;</span></a>
+            <a class="btn btn-ghost" href="/portfolio">See our work</a>
+          </div>
+          <div class="trust"><span class="stars" aria-hidden="true">★★★★★</span><span>Trusted by 3k+ clients. 90% come back for more.</span></div>
+        </div>
+        <div class="orb" aria-hidden="true">
+          <LogoMark halo />
+          <div class="chip c1"><div class="spark"><i style="height:30%"></i><i style="height:50%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:100%"></i></div><div><strong>2x sales</strong>in three months</div></div>
+          <div class="chip c2"><span class="dotlive"></span><div><strong>Site is live</strong>Launched on time</div></div>
+          <div class="chip c3"><div><strong>5k+</strong>projects delivered</div></div>
+        </div>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><div><strong data-count="5000" data-suffix="+">5k+</strong><span>Projects delivered</span></div><div class="bars" aria-hidden="true"><i style="height:35%;--n:0"></i><i style="height:55%;--n:1"></i><i style="height:48%;--n:2"></i><i style="height:80%;--n:3"></i><i style="height:100%;--n:4"></i></div></div>
+        <div class="stat"><div><strong data-count="3000" data-suffix="+">3k+</strong><span>Clients satisfied</span></div><div class="bars" aria-hidden="true"><i style="height:40%;--n:0"></i><i style="height:52%;--n:1"></i><i style="height:70%;--n:2"></i><i style="height:66%;--n:3"></i><i style="height:100%;--n:4"></i></div></div>
+        <div class="stat"><div><strong data-count="90" data-suffix="%">90%</strong><span>Clients returned</span></div><svg class="mini" viewBox="0 0 60 60" aria-hidden="true"><circle class="track" cx="30" cy="30" r="26"></circle><circle class="val" cx="30" cy="30" r="26" style="--off:16.3"></circle></svg></div>
+        <div class="stat"><div><strong>24/7</strong><span>Customer support</span></div><svg class="mini" viewBox="0 0 60 60" aria-hidden="true"><circle class="track" cx="30" cy="30" r="26"></circle><circle class="val" cx="30" cy="30" r="26" style="--off:0"></circle></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+  </div></div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="words">Our services</h2>
+        <p class="lede">From high-end development to top-notch marketing, everything your brand needs lives under one roof.</p>
+      </div>
+      <div class="services">
+        <a class="svc big spot rv" href="/services/website-design">
+          <h3>Website development</h3>
+          <p>{svc['website-design'].short}</p>
+          <span class="more">Explore web design <Icon d={icons.arrow} size={16} stroke={2} /></span>
+          <ServiceArt name="web" />
+        </a>
+        {['app-development', 'e-commerce', 'logo-design', 'animation', 'social-media-marketing'].map((k) => (
+          <a class="svc spot rv" href={`/services/${k}`}>
+            <ServiceArt name={svc[k].art} />
+            <h3>{svc[k].name}</h3>
+            <p>{svc[k].short}</p>
+            <span class="more">Explore {svc[k].name.toLowerCase()} <Icon d={icons.arrow} size={16} stroke={2} /></span>
+          </a>
+        ))}
+        <a class="svc big alt spot rv" href="/services/digital-marketing">
+          <h3>Digital marketing</h3>
+          <p>{svc['digital-marketing'].short}</p>
+          <span class="more">Explore marketing <Icon d={icons.arrow} size={16} stroke={2} /></span>
+          <ServiceArt name="marketing" />
+        </a>
+        <a class="svc svc-cta spot rv" href="/contact">
+          <h3 class="cta-h">Confused about where to start?</h3>
+          <p>Request a live consultation. We'll study your business and point you to the right package.</p>
+          <span class="btn btn-primary">Get live consultation <span class="arr">&rarr;</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 class="words">Indulge in perfection</h2><p class="lede" style="margin-top:16px">Our custom creative portfolio. Hover a website to scroll through it, or click any project to view it full size.</p></div>
+        <div class="filters" role="group" aria-label="Filter projects" data-filter="homework">
+          <button type="button" aria-pressed="true" data-f="all">All</button>
+          <button type="button" aria-pressed="false" data-f="web">Website</button>
+          <button type="button" aria-pressed="false" data-f="ecommerce">E-commerce</button>
+          <button type="button" aria-pressed="false" data-f="logo">Logo</button>
+          <button type="button" aria-pressed="false" data-f="mobile">Mobile app</button>
+          <button type="button" aria-pressed="false" data-f="video">Animation</button>
+        </div>
+      </div>
+      <div class="work-grid" id="homework">
+        <WorkItem cat="web" size="w7" src={pf.web[0].src} alt="Website design for a job search platform" tags={['Website']} i={0} />
+        <WorkItem cat="logo" size="w5" src={pf.logo[0].src} alt="Logo design for Beach Square" tags={['Logo']} i={1} />
+        <WorkItem cat="mobile" size="w5" src={pf.mobile[0].src} alt="Mobile app design" tags={['Mobile app']} i={2} />
+        <WorkItem cat="ecommerce" size="w7" src={pf.ecommerce[0].src} alt="E-commerce website design" tags={['E-commerce']} i={3} />
+        <WorkItem cat="web" src={pf.web[2].src} alt="Website design for an SEO keyword tool" tags={['Website']} i={4} />
+        <WorkItem cat="video" src={pf.video[0].src} poster={pf.video[0].poster} alt="Animated explainer video" tags={['Animation']} i={5} />
+      </div>
+      <div class="center-row"><a class="btn btn-ghost" href="/portfolio">Browse the full portfolio <span class="arr">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <section id="packages" class="pt0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="words">Packages</h2><p class="lede">Clear starting prices, so you know where you stand before the first call.</p></div>
+      <div class="plans">
+        {featured.map((f) => (
+          <div class={`plan spot rv ${f.pop ? 'pop' : ''}`}>
+            {f.pop && <span class="badge">Most chosen</span>}
+            <h3>{f.label}</h3>
+            <div class="price"><small>From</small>{money(f.from.price)}</div>
+            <p>{f.desc}</p>
+            <ul>{f.feats.map((x) => <li><Icon d={icons.check} size={16} stroke={2.4} />{x}</li>)}</ul>
+            <a class={`btn ${f.pop ? 'btn-primary' : 'btn-ghost'}`} href={`/packages#${f.key}`}>Compare {f.label.toLowerCase()} packages</a>
+          </div>
+        ))}
+      </div>
+      <Guarantees />
+    </div>
+  </section>
+
+  <section id="reviews" class="pt0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="words">What clients say</h2><a class="btn btn-ghost" href="/reviews">Read all reviews</a></div>
+      <div class="quotes">
+        <figure class="quote lead spot rv">
+          <div class="qmark" aria-hidden="true">“</div>
+          <h3>{lead.title}</h3>
+          <blockquote>{lead.body}</blockquote>
+          <svg class="qchart" viewBox="0 0 400 150" fill="none" aria-hidden="true">
+            <path d="M0 140h400M0 95h400M0 50h400" stroke="#fff" stroke-opacity=".15"></path>
+            <path class="qline" d="M0 130C40 128 70 118 100 120S160 104 200 98 260 70 300 54 360 24 400 10" stroke="#FFB48A" stroke-width="3.5" stroke-linecap="round"></path>
+            <circle class="qdot" cx="400" cy="10" r="7" fill="#FFB48A"></circle>
+            <text x="0" y="24" fill="#fff" font-size="22" font-weight="700" font-family="Bricolage Grotesque,sans-serif">2x sales in 3 months</text>
+          </svg>
+          <figcaption class="who"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>Client review, digital marketing</figcaption>
+        </figure>
+        {rest.map((r) => (
+          <figure class="quote spot rv">
+            <h3>{r.title}</h3>
+            <blockquote>{r.body}</blockquote>
+            <figcaption class="who"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>Client review, {r.tag.toLowerCase()}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq items={undefined} />
+  <ContactBlock />
+  <Lightbox />
+</Base>

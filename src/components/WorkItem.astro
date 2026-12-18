@@ -1,0 +1,37 @@
+---
+interface Props {
+  cat: string;
+  src: string;
+  alt: string;
+  size?: '' | 'w7' | 'w5';
+  url?: string;
+  tags?: string[];
+  title?: string;
+  poster?: string;
+  i?: number;
+}
+const { cat, src, alt, size = '', url, tags = [], title, poster, i = 0 } = Astro.props;
+const isPage = cat === 'web' || cat === 'ecommerce';
+const isVideo = cat === 'video';
+---
+<a class={`work ${size} rv`} data-cat={cat} href={src} data-full={src} data-type={isVideo ? 'video' : 'image'} data-alt={alt} data-tall={isPage ? '1' : undefined} style={`transition-delay:${(i % 3) * 80}ms`}>
+  <div class="frame">
+    {isPage && <div class="bar"><i></i><i></i><i></i><em>{url ?? 'tech-crafterz project'}</em></div>}
+    <div class={`screen ${isPage ? '' : 'flat'}`}>
+      {isPage && <img class="page shot" src={src} alt={alt} loading="lazy" decoding="async" />}
+      {!isPage && !isVideo && <img class="cover" src={src} alt={alt} loading="lazy" decoding="async" />}
+      {isVideo && (
+        <div class="vidwrap">
+          <video data-hover muted loop playsinline preload="none" poster={poster} src={src}></video>
+          <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
+        </div>
+      )}
+    </div>
+  </div>
+  {(title || tags.length > 0) && (
+    <div class="meta">
+      {title && <h3>{title}</h3>}
+      <div class="tags">{tags.map((t) => <small>{t}</small>)}</div>
+    </div>
+  )}
+</a>

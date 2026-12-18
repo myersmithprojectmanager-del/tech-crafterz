@@ -1,0 +1,9 @@
+---
+interface Props { r: { title: string; body: string; tag: string } }
+const { r } = Astro.props;
+---
+<figure class="quote spot rv">
+  <h3>{r.title}</h3>
+  <blockquote>{r.body}</blockquote>
+  <figcaption class="who"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>Client review, {r.tag.toLowerCase()}</figcaption>
+</figure>
